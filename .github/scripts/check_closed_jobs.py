@@ -220,6 +220,8 @@ def make_public_api_session() -> requests.Session:
 
 def ats_name(url: str) -> str:
     host = (urlparse(url).hostname or "").lower()
+    if re.fullmatch(r"recruiting[0-9]*\.ultipro\.(?:ca|com)", host):
+        return "ultipro"
     if host.endswith(".bamboohr.com"):
         return "bamboohr"
     if host.endswith(".careers.hibob.com"):
@@ -513,6 +515,78 @@ def check_ashby_page(url: str, html: str) -> CheckResult:
     return CheckResult("UNKNOWN", "Ashby page has no conclusive posting data")
 
 
+class UltiProPage(HTMLParser):
+    """Read the unavailable heading or the posting model on a UKG detail page."""
+
+    def __init__(self) -> None:
+        super().__init__()
+        self.unavailable = False
+        self.job = None
+        self.in_script = False
+        self.template_depth = 0
+
+    def handle_starttag(self, tag, attrs):
+        if tag in {"template", "noscript"}:
+            self.template_depth += 1
+        if self.template_depth:
+            return
+        attributes = dict(attrs)
+        if tag == "script":
+            self.in_script = attributes.get("type") in (None, "text/javascript", "application/javascript")
+        elif tag == "h3" and attributes.get("data-automation") == "opportunity-internal-only-message":
+            self.unavailable |= attributes.get("data-i18n") in {
+                "Opportunity.OpportunityError.OpportunityUnavailableMessage",
+                "Opportunity.OpportunityError.NotFoundErrorMessage",
+            }
+
+    def handle_endtag(self, tag):
+        if tag in {"template", "noscript"} and self.template_depth:
+            self.template_depth -= 1
+        if tag == "script":
+            self.in_script = False
+
+    def handle_data(self, data):
+        if self.in_script:
+            match = re.search(r"\bnew US\.Opportunity\.CandidateOpportunityDetail\(\s*", data)
+            if match:
+                try:
+                    self.job, _ = json.JSONDecoder().raw_decode(data[match.end():])
+                except ValueError:
+                    pass
+
+
+def ultipro_posting_key(url: str) -> tuple[str | None, str, str] | None:
+    parsed = urlparse(url)
+    path = parsed.path.rstrip("/").casefold()
+    ids = parse_qs(parsed.query, keep_blank_values=True).get("opportunityId", [])
+    if (re.fullmatch(rf"/[\w-]+/jobboard/{JOB_UUID}/opportunitydetail", path)
+            and len(ids) == 1 and re.fullmatch(JOB_UUID, ids[0])):
+        return parsed.hostname, path, ids[0].lower()
+    return None
+
+
+def check_ultipro_page(url: str, response: requests.Response) -> CheckResult:
+    key = ultipro_posting_key(url)
+    if key is None or key != ultipro_posting_key(response.url):
+        return CheckResult("UNKNOWN", "UltiPro did not return the requested opportunity route")
+    if response.status_code in {404, 410}:
+        return CheckResult("CLOSED", f"UltiPro opportunity HTTP {response.status_code}")
+    if response.status_code != 200:
+        return CheckResult("UNKNOWN", f"UltiPro HTTP {response.status_code}")
+
+    page = UltiProPage()
+    page.feed(response.text)
+    page.close()
+    if page.unavailable and page.job is None:
+        return CheckResult("CLOSED", "UltiPro reports this public opportunity is unavailable")
+    if not page.unavailable and isinstance(page.job, dict) and str(page.job.get("Id")).lower() == key[2]:
+        if page.job.get("OpportunityIsClosed") is True:
+            return CheckResult("CLOSED", "UltiPro marks the requested opportunity closed")
+        if page.job.get("OpportunityIsClosed") is False and page.job.get("Title"):
+            return CheckResult("OPEN", "UltiPro returned the requested open opportunity")
+    return CheckResult("UNKNOWN", "UltiPro page has no conclusive posting state")
+
+
 class SmartRecruitersExpiredButton(HTMLParser):
     """Read the expired application control, not text in a job description."""
 
@@ -648,6 +722,9 @@ def check_url(
             response = requests.get(url, allow_redirects=True, timeout=(10, 30))
         except requests.RequestException as error:
             return CheckResult("UNKNOWN", f"iCIMS fallback failed: {type(error).__name__}")
+
+    if provider == "ultipro":
+        return check_ultipro_page(url, response)
 
     redirect_result = check_missing_job_redirect(url, response)
     if redirect_result is not None:

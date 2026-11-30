@@ -100,6 +100,54 @@ class AshbyTests(unittest.TestCase):
             self.assertEqual(checker.check_ashby_page(ASHBY, html).status, "UNKNOWN")
 
 
+class UltiProTests(unittest.TestCase):
+    board = "https://recruiting.ultipro.ca/MAC5000MCDW/JobBoard/664818ff-3594-4bec-9f30-3394e59e19f3"
+    job_id = "67af442f-ca28-47b2-b86b-eaa3d5192fe0"
+    url = f"{board}/OpportunityDetail?opportunityId={job_id}"
+    unavailable = ('<h3 data-i18n="Opportunity.OpportunityError.OpportunityUnavailableMessage" '
+                   'data-automation="opportunity-internal-only-message"></h3>')
+
+    def check(self, html, status=200, final=None, url=None):
+        browser = Mock()
+        browser.get.return_value = response(url=final or url or self.url, status=status, text=html)
+        return checker.check_url(browser, url or self.url, public_api_session=Mock()).status
+
+    def test_unavailable_or_missing_heading_closes_public_posting(self):
+        for key in ["OpportunityUnavailableMessage", "NotFoundErrorMessage"]:
+            self.assertEqual(self.check(self.unavailable.replace("OpportunityUnavailableMessage", key)),
+                             "CLOSED")
+
+    def test_posting_state_must_match_requested_id(self):
+        for job_id, closed, expected in [(self.job_id, False, "OPEN"), (self.job_id, True, "CLOSED"),
+                                         (self.job_id, "false", "UNKNOWN"), ("other", True, "UNKNOWN")]:
+            with self.subTest(job_id=job_id, closed=closed):
+                job = {"Id": job_id, "Title": "Intern", "OpportunityIsClosed": closed,
+                       "Description": "This position has been filled"}
+                html = "<script>var job = new US.Opportunity.CandidateOpportunityDetail(" + json.dumps(job) + ");</script>"
+                self.assertEqual(self.check(html, final=self.url + "&lang=fr-CA"), expected)
+                self.assertEqual(self.check(html + self.unavailable), "UNKNOWN")
+
+    def test_shell_hidden_heading_and_transient_errors_stay_unknown(self):
+        for html in ["<html></html>", "<script>new US.Opportunity.CandidateOpportunityDetail({broken)</script>",
+                     "<!--" + self.unavailable + "-->", "<template>" + self.unavailable + "</template>",
+                     "<script>" + self.unavailable + "</script>"]:
+            self.assertEqual(self.check(html), "UNKNOWN")
+        for status in [403, 429, 500]:
+            self.assertEqual(self.check(self.unavailable, status), "UNKNOWN")
+        for status in [404, 410]:
+            self.assertEqual(self.check("", status), "CLOSED")
+
+    def test_board_login_and_other_jobs_cannot_close_this_posting(self):
+        for final in [self.board, self.board + "/Account/Login", self.url.replace("MAC5000", "OTHER"),
+                      self.url.replace("67af442f", "00af442f"), self.url + "&opportunityId=other",
+                      self.url.replace("ultipro.ca", "ultipro.ca.example.org")]:
+            for status in [200, 404]:
+                self.assertEqual(self.check(self.unavailable, status, final=final), "UNKNOWN")
+        self.assertEqual(self.check(self.unavailable, url=self.board), "UNKNOWN")
+        self.assertEqual(checker.ats_name("https://recruiting2.ultipro.com"), "ultipro")
+        self.assertEqual(checker.ats_name("https://recruiting.ultipro.ca.example.org"), "generic")
+
+
 class SmartRecruitersTests(unittest.TestCase):
     url = "https://jobs.smartrecruiters.com/GDMSI/744000124175808"
     expired = '<button class="is-disabled" disabled>Sorry, this job has expired</button>'
