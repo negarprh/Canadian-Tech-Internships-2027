@@ -50,6 +50,10 @@ It will open a PR automatically.
 
 | Company | Role | Location | Apply | Date Posted |
 |--------|------|----------|:-----:|--------------|
+| CARFAX Canada | Developer Co-op (Winter 2027) | London, ON | [![Apply](https://img.shields.io/badge/-Apply-blue?style=for-the-badge)](https://carfaxcanada.bamboohr.com/careers/84/) | Nov 27, 2026 |
+| Intercept | Analytics & Intelligence Co-op (Summer 2027) | Remote, Canada | [![Apply](https://img.shields.io/badge/-Apply-blue?style=for-the-badge)](https://intercept.bamboohr.com/careers/50/) | Nov 27, 2026 |
+| ↳ | Product Co-op (Summer 2027) | Remote, Canada | [![Apply](https://img.shields.io/badge/-Apply-blue?style=for-the-badge)](https://intercept.bamboohr.com/careers/48/) | Nov 27, 2026 |
+| ↳ | Solutions Engineer Co-op (Summer 2027) | Remote, Canada | [![Apply](https://img.shields.io/badge/-Apply-blue?style=for-the-badge)](https://intercept.bamboohr.com/careers/49/) | Nov 27, 2026 |
 | Ciena | Automation Engineer, Global Technical Support Intern (Winter 2027) | Ottawa, ON | [![Apply](https://img.shields.io/badge/-Apply-blue?style=for-the-badge)](https://ciena.wd5.myworkdayjobs.com/Careers/job/Ottawa/Automation-engineer---Global-Technical-Support-Intern_R032186) | Nov 27, 2026 |
 | Bank of Montreal | Business Analyst Co-op Intern (Summer 2027) | Toronto, ON | [![Apply](https://img.shields.io/badge/-Apply-blue?style=for-the-badge)](https://bmo.wd3.myworkdayjobs.com/Privileged/job/Toronto-ON-CAN/Business-Analyst--Summer-2027--Co-op-Internship----4-Months_R260031168-3) | Nov 27, 2026 |
 | ↳ | Agile Center of Excellence Co-op Intern (Summer 2027) | Toronto, ON | [![Apply](https://img.shields.io/badge/-Apply-blue?style=for-the-badge)](https://bmo.wd3.myworkdayjobs.com/Privileged/job/Toronto-ON-CAN/Agile-Center-of-Excellence--Summer-2027--Co-op-Internship----4-Months_R260031148-3) | Nov 27, 2026 |
