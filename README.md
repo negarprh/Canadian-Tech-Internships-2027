@@ -249,7 +249,7 @@ It will open a PR automatically.
  | ↳ | Analyst Co-op, Enterprise Data and Records | Toronto, ON | Closed🔒 | Oct 21, 2026 | 
  | ↳ | AI and Quantum Scientist Co-op (Winter 2027) | Toronto, ON | Closed🔒 | Oct 21, 2026 |
 | Steel | Software Engineer Intern (Summer 2027) | Toronto, ON | Closed🔒 | Oct 20, 2026 | 
- | GeoSpectrum Technologies | Software Developer Co-op | Dartmouth, NS | [![Apply](https://img.shields.io/badge/-Apply-blue?style=for-the-badge)](https://geospectrum.bamboohr.com/careers/286/) | Oct 20, 2026 | 
+ | GeoSpectrum Technologies | Software Developer Co-op | Dartmouth, NS | Closed🔒 | Oct 20, 2026 | 
  | TD Bank | Wealth Operations Automation Intern Co-op (Winter 2027) | Toronto, ON | Closed🔒 | Oct 20, 2026 | 
  | Altera | Quartus User Interface Intern | Toronto, ON | Closed🔒 | Oct 20, 2026 |
 | SOTI | Software Developer Intern (Summer 2027) | Mississauga, ON | Closed🔒 | Oct 20, 2026 | 
@@ -468,7 +468,7 @@ It will open a PR automatically.
 | CAE | C++ CGF Unreal Developer Intern | Montreal, QC | Closed🔒 | Sep 21, 2026 |
 | ↳ | Business Intelligence Analyst & Developer Intern | Montreal, QC | Closed🔒 | Sep 21, 2026 |
 | ↳ | Integration Specialist Defense & Security Intern | Montreal, QC | Closed🔒 | Sep 21, 2026 |
-| ↳ | Software Developer Intern, Content Creation Tools | Montreal, QC | [![Apply](https://img.shields.io/badge/-Apply-blue?style=for-the-badge)](https://cae.wd3.myworkdayjobs.com/career/job/Montreal-St-Laurent/C-GE-017---Stagiaire-dveloppeur-se--de-logiciels_123658) | Sep 21, 2026 |
+| ↳ | Software Developer Intern, Content Creation Tools | Montreal, QC | Closed🔒 | Sep 21, 2026 |
 | ↳ | Software Developer Intern, Immersive | Montreal, QC | Closed🔒 | Sep 21, 2026 |
 | ↳ | Unreal Engine Developer Intern | Montreal, QC | Closed🔒 | Sep 21, 2026 |
 | ↳ | Software Developer Intern, Software | Montreal, QC | Closed🔒 | Sep 21, 2026 |
@@ -719,7 +719,7 @@ It will open a PR automatically.
 | Zurich Insurance | IT Data Governance Intern | Toronto, ON | Closed🔒 | Sep 1, 2026 |
 | ↳ | Data Engineering Intern | Toronto, ON | Closed🔒 | Sep 1, 2026 |
 | University Health Network | Research Technical Assistant, AI and Multimodal Foundation Models | Toronto, ON | Closed🔒 | Sep 1, 2026 |
-| General Dynamics UK | Software Engineering Co-op | Ottawa, ON | [![Apply](https://img.shields.io/badge/-Apply-blue?style=for-the-badge)](https://jobs.smartrecruiters.com/GDMSI/744000146822449) | Sep 1, 2026 |
+| General Dynamics UK | Software Engineering Co-op | Ottawa, ON | Closed🔒 | Sep 1, 2026 |
 | Grass Valley | Software Development Intern | Montreal, QC | Closed🔒 | Sep 1, 2026 |
 | Riverside Natural Foods | Junior Data Analyst Intern/Co-op | Toronto, ON | Closed🔒 | Sep 1, 2026 |
 | Geotab | Vehicle Systems Engineering Intern | Waterloo, ON | Closed🔒 | Sep 1, 2026 |
