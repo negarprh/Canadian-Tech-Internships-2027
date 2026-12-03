@@ -61,12 +61,12 @@ It will open a PR automatically.
 | CAE | Business Intelligence and Applied AI Intern (Winter 2027) | Montreal, QC | [![Apply](https://img.shields.io/badge/-Apply-blue?style=for-the-badge)](https://cae.wd3.myworkdayjobs.com/career/job/Montreal-St-Laurent/C-GSS-157-Business-Intelligence-and-Applied-AI-Intern---Sustainable-Procurement_124528) | Nov 26, 2026 |
 | TMX Group | Data Analyst Intern (Winter 2027) | Toronto, ON | [![Apply](https://img.shields.io/badge/-Apply-blue?style=for-the-badge)](https://tmx.wd3.myworkdayjobs.com/TMX_Careers/job/Toronto---100-Adelaide-St-W/Canadian-Capital-Markets---Data-Analyst-Intern_R-6758) | Nov 26, 2026 |
 | Tecsys | Developer Intern | Montreal, QC | [![Apply](https://img.shields.io/badge/-Apply-blue?style=for-the-badge)](https://apply.workable.com/tecsys/j/B6D2B7128A/) | Nov 25, 2026 |
-| ABB | Software Engineer Intern (Winter 2027) | Dorval, QC | [![Apply](https://img.shields.io/badge/-Apply-blue?style=for-the-badge)](https://abb.wd3.myworkdayjobs.com/external_career_page/job/Dorval-Quebec-Canada/Software-Intern---Winter-2027_JR00053791) | Nov 25, 2026 |
+| ABB | Software Engineer Intern (Winter 2027) | Dorval, QC | Closed🔒 | Nov 25, 2026 |
 | KPMG | Junior Risk Analyst Intern | Toronto, ON | [![Apply](https://img.shields.io/badge/-Apply-blue?style=for-the-badge)](https://careers.kpmg.ca/jobs/38148?icims=1&lang=en-us) | Nov 24, 2026 |
 | Altera | Embedded Solutions Intern | Toronto, ON | [![Apply](https://img.shields.io/badge/-Apply-blue?style=for-the-badge)](https://altera.wd1.myworkdayjobs.com/altera/job/Toronto-Ontario-Canada/Embedded-Solutions-Intern_R03512) | Nov 24, 2026 |
 | SOTI | Software Developer Intern (Summer 2027) | Mississauga, ON | [![Apply](https://img.shields.io/badge/-Apply-blue?style=for-the-badge)](https://soti.wd3.myworkdayjobs.com/SOTI-Next-Gen/job/Mississauga-Canada--Meadowvale-Office-HQ/Software-Developer-Intern---SOTI-XSight--May-2027-12-Months-_R10735) | Nov 24, 2026 |
 | iA Financial Group | AI Specialist Intern | Toronto, ON | [![Apply](https://img.shields.io/badge/-Apply-blue?style=for-the-badge)](https://ia.wd3.myworkdayjobs.com/Professional/job/Toronto-Ontario/AI-Specialist_JR10028300) | Nov 23, 2026 |
-| Thales | Hardware Intern | Montreal, QC | [![Apply](https://img.shields.io/badge/-Apply-blue?style=for-the-badge)](https://thales.wd3.myworkdayjobs.com/en-US/Careers/job/Montreal/Stagiaire-hardware_R0348058-1) | Nov 23, 2026 |
+| Thales | Hardware Intern | Montreal, QC | Closed🔒 | Nov 23, 2026 |
 | Canadian Tire | Software Development Student Intern (Winter 2027) | Toronto, ON | [![Apply](https://img.shields.io/badge/-Apply-blue?style=for-the-badge)](https://canadiantirecorporation.wd3.myworkdayjobs.com/Enterprise_External_Careers_Site/job/Toronto-ON/Software-Development-Student--4-Months----Winter-2027_JR168222) | Nov 23, 2026 |
 | SOTI | Software Developer Intern (Summer 2027) | Mississauga, ON | [![Apply](https://img.shields.io/badge/-Apply-blue?style=for-the-badge)](https://soti.wd3.myworkdayjobs.com/SOTI-Next-Gen/job/Mississauga-Canada--Meadowvale-Office-HQ/Software-Developer-Intern--May-2027-12-Months-_R10703-2) | Nov 23, 2026 |
 | MDA Space | Engineering Intern, Test Procedure Engineering (Winter 2027) | Sainte-Anne-de-Bellevue, QC | [![Apply](https://img.shields.io/badge/-Apply-blue?style=for-the-badge)](https://recruiting.ultipro.ca/MAC5000MCDW/JobBoard/664818ff-3594-4bec-9f30-3394e59e19f3/OpportunityDetail?opportunityId=23ba7a5c-469f-40f6-b33c-6e7bcbcf5355) | Nov 20, 2026 |
@@ -523,7 +523,7 @@ It will open a PR automatically.
 | ↳ | Full Stack Developer Co-op | Waterdown, ON | [![Apply](https://img.shields.io/badge/-Apply-blue?style=for-the-badge)](https://jobs.l3harris.com/job/Niagara-on-the-Lake-Full-Stack-Developer-Co-op-1-ON/1430141300/?ats=successfactors) | Sep 15, 2026 |
 | ↳ | FPGA Designer Co-op | Hamilton, ON | [![Apply](https://img.shields.io/badge/-Apply-blue?style=for-the-badge)](https://jobs.l3harris.com/job/Waterdown-FPGA-Designer-Coop-(Waterdown,-CAN)-ON-L9H-0C5/1430127300/?ats=successfactors) | Sep 15, 2026 |
 | ↳ | Software Engineering Co-op | Waterdown, ON | Closed🔒 | Sep 15, 2026 |
-| ↳ | Software Engineer Co-op | Waterdown, ON | [![Apply](https://img.shields.io/badge/-Apply-blue?style=for-the-badge)](https://jobs.l3harris.com/job/Waterdown-Software-Engineering-Co-Op-(Waterdown,-CAN)-ON-L9H-0C5/1430129400/?ats=successfactors) | Sep 15, 2026 |
+| ↳ | Software Engineer Co-op | Waterdown, ON | Closed🔒 | Sep 15, 2026 |
 | Nokia | Software Tools Development Co-op Intern | Ottawa, ON | Closed🔒 | Sep 15, 2026 |
 | ↳ | Hardware Engineer Co-op Intern, IP Routing | Ottawa, ON | Closed🔒 | Sep 15, 2026 |
 | Nexthop.ai | Software Engineer Intern | Burnaby, BC | Closed🔒 | Sep 15, 2026 |
@@ -567,13 +567,13 @@ It will open a PR automatically.
 | Amazon | Machine Learning Systems Software Development Engineer Intern, Annapurna Labs | Toronto, ON | [![Apply](https://img.shields.io/badge/-Apply-blue?style=for-the-badge)](https://amazon.jobs/en/jobs/10538066/ml-systems-software-development-engineer-intern-annapurna-labs-2027) | Sep 11, 2026 |
 | Nokia | Optical Test Intern Co-op | Ottawa, ON | Closed🔒 | Sep 11, 2026 |
 | ↳ | Data Scientist Co-op/Intern | Ottawa, ON | Closed🔒 | Sep 11, 2026 |
-| Lyft | Software Engineer Intern, Backend | Montreal, QC | [![Apply](https://img.shields.io/badge/-Apply-blue?style=for-the-badge)](https://app.careerpuck.com/job-board/lyft/job/8796054002?gh_jid=8796054002) | Sep 11, 2026 |
+| Lyft | Software Engineer Intern, Backend | Montreal, QC | Closed🔒 | Sep 11, 2026 |
 | ↳ | Software Engineer Intern, Machine Learning | Toronto, ON | [![Apply](https://img.shields.io/badge/-Apply-blue?style=for-the-badge)](https://app.careerpuck.com/job-board/lyft/job/8802332002?gh_jid=8802332002) | Sep 11, 2026 |
 | ↳ | Software Engineer Intern | Toronto, ON | [![Apply](https://img.shields.io/badge/-Apply-blue?style=for-the-badge)](https://app.careerpuck.com/job-board/lyft/job/8767710002?gh_jid=8767710002) | Sep 11, 2026 |
 | ↳ | Software Engineer Intern, Fullstack | Toronto, ON | [![Apply](https://img.shields.io/badge/-Apply-blue?style=for-the-badge)](https://app.careerpuck.com/job-board/lyft/job/8797859002?gh_jid=8797859002) | Sep 11, 2026 |
 | ↳ | Data Engineer Intern | Toronto, ON | [![Apply](https://img.shields.io/badge/-Apply-blue?style=for-the-badge)](https://app.careerpuck.com/job-board/lyft/job/8797376002?gh_jid=8797376002) | Sep 11, 2026 |
 | ↳ | Data Science Intern, Algorithms | Toronto, ON | [![Apply](https://img.shields.io/badge/-Apply-blue?style=for-the-badge)](https://app.careerpuck.com/job-board/lyft/job/8767697002?gh_jid=8767697002) | Sep 11, 2026 |
-| ↳ | Software Developer Intern, Backend | Montreal, QC | [![Apply](https://img.shields.io/badge/-Apply-blue?style=for-the-badge)](https://app.careerpuck.com/job-board/lyft/job/8796052002?gh_jid=8796052002) | Sep 11, 2026 |
+| ↳ | Software Developer Intern, Backend | Montreal, QC | Closed🔒 | Sep 11, 2026 |
 | Kinaxis | Software Engineer Co-op/Intern, Data Modeling & Integration | Ottawa, ON | Closed🔒 | Sep 11, 2026 |
 | Armstrong Fluid Technology | Test Engineering Co-op | Toronto, ON | [![Apply](https://img.shields.io/badge/-Apply-blue?style=for-the-badge)](https://armstrongfluidtechnology.bamboohr.com/careers/1001/) | Sep 11, 2026 |
 | Kinaxis | Intern Developer, Clients, Front End Technologies | Ottawa, ON | Closed🔒 | Sep 11, 2026 |
@@ -657,12 +657,12 @@ It will open a PR automatically.
 | ↳ | Data Engineer Intern | Toronto, ON / Remote, Canada  | Closed🔒 | Sep 4, 2026 |
 | General Dynamics UK | Systems Engineering Co-op | Ottawa, ON | [![Apply](https://img.shields.io/badge/-Apply-blue?style=for-the-badge)](https://jobs.smartrecruiters.com/GDMSI/744000147549219) | Sep 4, 2026 |
 | ↳ | Computer Science and Robotics Co-op | Sherbrooke, QC | Closed🔒 | Sep 4, 2026 |
-| ↳ | Software Engineering Co-op | Cole Harbour, NS | [![Apply](https://img.shields.io/badge/-Apply-blue?style=for-the-badge)](https://jobs.smartrecruiters.com/GDMSI/744000147583700) | Sep 4, 2026 |
+| ↳ | Software Engineering Co-op | Cole Harbour, NS | Closed🔒 | Sep 4, 2026 |
 | ↳ | Systems Engineering Co-op | Ottawa, ON | Closed🔒 | Sep 4, 2026 |
 | AltaML | Associate Product Manager | Edmonton, AB / Toronto, ON / Calgary, AB | Closed🔒 | Sep 4, 2026 |
 | Kinaxis | Software Developer Co-op/Intern, Core Algorithms | Ottawa, ON | Closed🔒 | Sep 4, 2026 |
 | Geotab | Software Developer Intern, Mygeotab | Toronto, ON / Waterloo, ON / Oakville, ON | Closed🔒 | Sep 4, 2026 |
-| General Dynamics UK | Software Engineering Co-op | Ottawa, ON | [![Apply](https://img.shields.io/badge/-Apply-blue?style=for-the-badge)](https://jobs.smartrecruiters.com/GDMSI/744000147511629) | Sep 4, 2026 |
+| General Dynamics UK | Software Engineering Co-op | Ottawa, ON | Closed🔒 | Sep 4, 2026 |
 | ↳ | Mobile Domain System Engineering Co-op | Calgary, AB | Closed🔒 | Sep 4, 2026 |
 | RTX | Digital Transformation of Aeronautic Manufacturing Intern | Longueuil, QC | Closed🔒 | Sep 4, 2026 |
 | ↳ | Proactive Engine Performance Monitoring Intern | Longueuil, QC | Closed🔒 | Sep 4, 2026 |
@@ -843,7 +843,7 @@ It will open a PR automatically.
 | Capital One | Mobile Software Engineer Intern | Toronto, ON | Closed🔒 | Aug 17, 2026 |
 | ↳ | Full Stack Software Engineer Intern, Team Pickle | Toronto, ON | Closed🔒 | Aug 17, 2026 |
 | ↳ | Backend Software Engineer Intern, Team Interstellar | Toronto, ON | Closed🔒 | Aug 17, 2026 |
-| Thomson Reuters | Applied Research Intern, NLP/ML/GenAI | Toronto, ON | [![Apply](https://img.shields.io/badge/-Apply-blue?style=for-the-badge)](https://thomsonreuters.wd5.myworkdayjobs.com/en-US/External_Career_Site/job/Canada-Toronto-Ontario/Applied-Research-Intern--NLP-ML-GenAI-_JREQ202812) | Aug 17, 2026 |
+| Thomson Reuters | Applied Research Intern, NLP/ML/GenAI | Toronto, ON | Closed🔒 | Aug 17, 2026 |
 | ↳ | Machine Learning Software Engineer Co-op, RBC Borealis | Montreal, QC | Closed🔒 | Aug 17, 2026 |
 | ↳ | Quantitative Technology Services Co-op, Software Developer | Montreal, QC | Closed🔒 | Aug 17, 2026 |
 | ↳ | Software Developer Co-op, Technology & Operations | Montreal, QC | Closed🔒 | Aug 17, 2026 |
