@@ -5,6 +5,10 @@ on:
     - cron: "0 12 * * *" # daily 12:00 UTC
   workflow_dispatch:
 
+concurrency:
+  group: closed-internship-links
+  cancel-in-progress: false
+
 # <-- give the job permission to push & open PRs
 permissions:
   contents: write

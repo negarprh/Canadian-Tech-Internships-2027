@@ -193,7 +193,7 @@ class SmartRecruitersTests(unittest.TestCase):
 
     def test_missing_posting_and_api_failure_fallback(self):
         for code in [404, 410]:
-            self.assertEqual(self.check(api_status=code), "CLOSED")
+            self.assertEqual(self.check(api_status=code), "UNKNOWN")
             self.assertEqual(self.check(page_status=code), "CLOSED")
         self.assertEqual(self.check(self.expired, api_status=503), "CLOSED")
         self.assertEqual(self.check(api_status=503), "UNKNOWN")
@@ -308,7 +308,8 @@ class MissingJobRedirectTests(unittest.TestCase):
 
     def check(self, url, final, code=200):
         browser = Mock()
-        browser.get.return_value = response(url=final, status=code)
+        page = f'<link rel="canonical" href="{final}"><meta property="og:title" content="Intern">'
+        browser.get.return_value = response(url=final, status=code, text=page)
         return checker.check_url(browser, url, public_api_session=Mock()).status
 
     def test_only_matching_board_and_missing_job_marker_close(self):
@@ -336,7 +337,131 @@ class MissingJobRedirectTests(unittest.TestCase):
         self.assertEqual(self.check(board + path, other + "?" + marker), "UNKNOWN")
 
 
+class FalseClosureTests(unittest.TestCase):
+    def check(self, url, final=None, code=200, html=""):
+        browser = Mock()
+        browser.get.return_value = response(status=code, url=final or url, text=html)
+        return checker.check_url(browser, url, public_api_session=Mock()).status
+
+    def test_redirects_and_non_job_pages_cannot_close_a_posting(self):
+        url = ASHBY
+        null = '<script>window.__appData = {"maintenanceMode":false,"posting":null};</script>'
+        for final in [url.replace("/zip/", "/other/"), url.replace("2bc7327b", "2bc7327c"),
+                      "https://jobs.ashbyhq.com/search", "https://example.com/login"]:
+            for code in [200, 404, 410]:
+                self.assertEqual(self.check(url, final, code, null), "UNKNOWN")
+        for url in ["https://jobs.lever.co/company", "https://example.com/jobs/search",
+                    "https://example.com/careers", "https://example.com/privacy"]:
+            self.assertEqual(self.check(url, code=404), "UNKNOWN")
+
+    def test_generic_messages_in_descriptions_or_hidden_templates(self):
+        url = "https://example.com/jobs/123"
+        for html in ["<p>We will notify you once this position has been filled.</p>",
+                     '<div hidden>This job is closed</div><h1>Intern</h1>',
+                     '<div aria-hidden="true"><b>This job is closed</b></div>',
+                     '<section style="display: none"><div>This job is closed</div></section>',
+                     '<template>This job is closed</template>', '<!--This job is closed-->',
+                     '<h1>This job is closed</h1><a href="/apply">Apply</a>']:
+            self.assertNotEqual(self.check(url, html=html), "CLOSED")
+        self.assertEqual(self.check(url, html="<h1>This job is closed.</h1>"), "CLOSED")
+
+    def test_workday_permission_denied_and_redirect_are_inconclusive(self):
+        url = "https://acme.wd3.myworkdayjobs.com/External/job/Toronto/Intern_R123"
+        browser = Mock()
+        browser.get.return_value = response(url=url, text="<html></html>")
+        for code in [302, 403, 404]:
+            api = Mock()
+            api.get.return_value = response({"errorCode": "S22", "message": "Permission denied"}, status=code)
+            result = checker.check_url(browser, url, workday_session=api, public_api_session=Mock())
+            self.assertEqual(result.status, "UNKNOWN")
+            self.assertFalse(api.get.call_args.kwargs["allow_redirects"])
+        self.assertEqual(checker.ats_name(url.replace(".com/", ".com.example.org/")), "generic")
+
+    def test_hidden_or_conflicting_provider_controls(self):
+        url = SmartRecruitersTests.url
+        expired = SmartRecruitersTests.expired
+        for html in ["<template>" + expired + "</template>", "<div hidden>" + expired + "</div>",
+                     expired + "<button>I'm interested</button>"]:
+            self.assertNotEqual(self.check(url, html=html), "CLOSED")
+        self.assertNotEqual(self.check(UltiProTests.url, html="<div hidden>" + UltiProTests.unavailable + "</div>"),
+                            "CLOSED")
+        self.assertNotEqual(self.check(ASHBY, html='<!-- <script>window.__appData = '
+                                       '{"maintenanceMode":false,"posting":null};</script> -->'), "CLOSED")
+        self.assertEqual(self.check("https://apply.workable.com/zaber/j/ABC/?not_found=true",
+                                    "https://apply.workable.com/zaber/?not_found=true"), "UNKNOWN")
+
+
 class ListingUpdateTests(unittest.TestCase):
+    header = "| Company | Role | Location | Apply | Date Posted |\n|---|---|---|---|---|\n"
+    badge = "[![Apply](https://img.shields.io/badge/Apply)](https://example.com/jobs/123)"
+
+    def test_exact_apply_cell_and_byte_preservation(self):
+        with TemporaryDirectory() as tmp:
+            f = checker.ListingFile(Path(tmp) / "README.md", "<!-- begin -->", "<!-- end -->")
+            row = f"\t| Employer | Intern \\| {self.badge} | Toronto |  {self.badge}\t| Dec 1 |\r\n"
+            notes = f"| Employer | Intern | Toronto | See {self.badge} | Dec 1 |\n"
+            prefix = "\ufeffIntro\n" + f.begin_marker + "\r\n"
+            fake_table = self.header + row
+            prefix += "<!--\n" + fake_table + "-->\n~~~md\n" + fake_table + "~~~\n" + self.header
+            suffix = notes + "\n" + fake_table + f.end_marker + "\r\n" + row
+            original = prefix + row + suffix
+            f.path.write_bytes(original.encode())
+            with (patch.object(checker, "LISTING_FILES", [f]),
+                  patch.object(checker, "REPORT", Path(tmp) / "report"),
+                  patch.object(checker.time, "sleep"),
+                  patch.object(checker, "check_url", return_value=checker.CheckResult("CLOSED", "confirmed")) as check):
+                checker.main()
+                self.assertEqual(check.call_count, 2)
+            expected = prefix + row.replace("  " + self.badge + "\t", "  Closed🔒\t") + suffix
+            self.assertEqual(f.path.read_bytes(), expected.encode())
+
+    def test_unstable_result_preserves_apply_badge(self):
+        for second in ["UNKNOWN", "OPEN"]:
+            with self.subTest(second=second), TemporaryDirectory() as tmp:
+                f = checker.ListingFile(Path(tmp) / "README.md", "<!-- begin -->", "<!-- end -->")
+                original = f"{f.begin_marker}\n{self.header}| A | B | C | {self.badge} | D |\n{f.end_marker}"
+                f.path.write_bytes(original.encode())
+                with (patch.object(checker, "LISTING_FILES", [f]),
+                      patch.object(checker, "REPORT", Path(tmp) / "report"),
+                      patch.object(checker.time, "sleep"),
+                      patch.object(checker, "check_url", side_effect=[checker.CheckResult("CLOSED", "404"),
+                                   checker.CheckResult(second, "second observation")])):
+                    checker.main()
+                self.assertEqual(f.path.read_bytes(), original.encode())
+
+    def test_changed_file_is_never_overwritten(self):
+        with TemporaryDirectory() as tmp:
+            f = checker.ListingFile(Path(tmp) / "README.md", "<!-- begin -->", "<!-- end -->")
+            original = f"{f.begin_marker}\n{self.header}| A | B | C | {self.badge} | D |\n{f.end_marker}"
+            f.path.write_bytes(original.encode())
+            edit = original.replace("| B |", "| Updated role |")
+
+            def concurrent_edit(*args):
+                f.path.write_bytes(edit.encode())
+                return checker.CheckResult("CLOSED", "404")
+
+            with (patch.object(checker, "LISTING_FILES", [f]),
+                  patch.object(checker.time, "sleep"),
+                  patch.object(checker, "check_url", side_effect=concurrent_edit),
+                  self.assertRaisesRegex(RuntimeError, "changed during")):
+                checker.main()
+            self.assertEqual(f.path.read_bytes(), edit.encode())
+
+    def test_bad_markers_fail_before_checks_or_changes(self):
+        with TemporaryDirectory() as tmp:
+            files = [checker.ListingFile(Path(tmp) / name, "<!-- begin -->", "<!-- end -->")
+                     for name in ["first", "second"]]
+            first, second = files
+            original = f"{first.begin_marker}\n{self.header}| A | B | C | {self.badge} | D |\n{first.end_marker}"
+            first.path.write_bytes(original.encode())
+            second.path.write_text(second.end_marker + second.begin_marker)
+            with (patch.object(checker, "LISTING_FILES", files),
+                  patch.object(checker, "check_url") as check,
+                  self.assertRaisesRegex(RuntimeError, "precedes")):
+                checker.main()
+            check.assert_not_called()
+            self.assertEqual(first.path.read_bytes(), original.encode())
+
     def test_only_confirmed_closed_badge_is_replaced_in_both_tables(self):
         closed = "https://jobs.example.com/Co-op-(Waterdown,-CAN)-ON/1430128900/"
         urls = [closed, "https://example.com/open", "https://example.com/unknown"]
@@ -352,7 +477,8 @@ class ListingUpdateTests(unittest.TestCase):
                      for f in checker.LISTING_FILES]
             originals = []
             for f in files:
-                original = rows[0] + f.begin_marker + "\n" + "".join(rows) + f.end_marker + "\n"
+                original = (rows[0] + f.begin_marker + "\n| Company | Role | Location | Apply | Date Posted |\n"
+                            + "|---|---|---|---|---|\n" + "".join(rows) + f.end_marker + "\n")
                 originals.append(original)
                 f.path.write_text(original, encoding="utf-8")
             with (patch.object(checker, "LISTING_FILES", files),
@@ -360,7 +486,7 @@ class ListingUpdateTests(unittest.TestCase):
                   patch.object(checker.time, "sleep"),
                   patch.object(checker, "check_url", side_effect=check) as check_mock):
                 checker.main()
-            self.assertEqual(check_mock.call_count, len(urls))
+            self.assertEqual(check_mock.call_count, len(urls) + 1)
             for f, original in zip(files, originals):
                 before, table = original.split(f.begin_marker)
                 expected = before + f.begin_marker + table.replace(f"{badge}({closed})", "Closed🔒")

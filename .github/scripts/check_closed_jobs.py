@@ -1,28 +1,32 @@
 """Find definitely closed internship postings without reformatting listing files.
 
 The checker is deliberately conservative: an inaccessible or inconclusive page is
-reported as UNKNOWN and is left untouched.  A row is changed only when the ATS
-returns a permanent missing status, redirects a known ATS listing to its search
-page, or displays an explicit closed-posting message.
+reported as UNKNOWN and is left untouched. Only the Apply cell is edited,
+after two checks return the same job-specific closure signal.
 """
 
 from __future__ import annotations
 
 from dataclasses import dataclass
-from html import unescape
 from html.parser import HTMLParser
 import json
 from pathlib import Path
 import re
+from shutil import copymode
+from tempfile import NamedTemporaryFile
 import time
-from typing import Literal
 from urllib.parse import parse_qs, urlencode, urlparse, urlunparse
 
 import requests
 from requests.adapters import HTTPAdapter
 from urllib3.util.retry import Retry
 
-from format_table import APPLY_LINK
+from company_jobs import check_company_job
+from job_check_common import (
+    CLOSED_PHRASES, JOB_UUID, CheckResult, JobPage, PublicMarkup, check_missing_page,
+    fetch_job_page, greenhouse_board_exists,
+)
+from format_table import APPLY_LINK, split_markdown_row
 
 
 REPORT = Path("link-check-report.md")
@@ -53,77 +57,7 @@ LISTING_FILES = (
 # The shared APPLY_LINK expression matches only the Apply control itself, so
 # replacing it cannot reformat other table cells or listing-file content.
 
-Status = Literal["CLOSED", "OPEN", "UNKNOWN"]
-
-# These are explicit messages from ATS error/closed pages. Keep the phrases
-# specific: generic words such as "closed" or "unavailable" create false
-# positives on otherwise valid career pages.
-CLOSED_PHRASES = {
-    "generic": (
-        "this position has been filled",
-        "position has been filled",
-        "this job posting is no longer active",
-        "this job posting has expired",
-        "this posting has closed",
-        "this job is no longer available",
-        "this job is no longer posted",
-        "this job is closed",
-        "this position is closed",
-        "this position is no longer available",
-        "this role is no longer available",
-        "this vacancy is no longer available",
-        "this opening is no longer available",
-        "no longer accepting applications",
-        "no longer accepting candidates",
-        "requisition closed",
-        "job requisition is no longer available",
-        "job posting is no longer available",
-        "the job you are looking for is no longer available",
-        "the job you are trying to view is no longer available",
-        "the requisition you are looking for is no longer available",
-        "the job posting you are looking for does not exist",
-        "this job posting does not exist",
-        "this job no longer exists",
-        "this position no longer exists",
-        "this requisition no longer exists",
-        "this requisition does not exist",
-        "this opportunity no longer exists",
-        "this opportunity does not exist",
-        "the page you are looking for doesn't exist",
-        "the page you are looking for does not exist",
-        "looks like this job no longer exists",
-    ),
-    "workday": (
-        "job closed",
-        "job posting has closed",
-        "job application is no longer available",
-        "this job does not exist",
-        "the job you are looking for does not exist",
-    ),
-    "greenhouse": ("this job is no longer available",),
-    "lever": ("this job is no longer available",),
-    "ashby": ("this job is no longer available",),
-    "eightfold": ("this job is no longer available",),
-    "successfactors": ("this job is no longer available",),
-}
-
-# A redirect alone is only meaningful for sites where the original URL is an
-# ATS job detail route. Do not classify redirects for generic company sites:
-# those often redirect valid applications to an SSO, locale, or consent page.
-KNOWN_ATS = {
-    "workday",
-    "greenhouse",
-    "lever",
-    "ashby",
-    "eightfold",
-    "icims",
-    "smartrecruiters",
-    "successfactors",
-}
-SEARCH_PATH_PARTS = ("/search", "/jobsearch", "/jobs/search", "/careers/search")
 LOCALE_SEGMENT = re.compile(r"^[a-z]{2}-[a-z]{2}$", re.IGNORECASE)
-JOB_UUID = r"[0-9a-fA-F]{8}(?:-[0-9a-fA-F]{4}){3}-[0-9a-fA-F]{12}"
-
 # These boards return HTTP 200 with an explicit missing-job query parameter.
 # The first capture is the board path, the second is the requested job ID.
 MISSING_JOB_REDIRECTS = {
@@ -161,12 +95,6 @@ class VisibleText(HTMLParser):
     def handle_data(self, data: str) -> None:
         if not self._ignored_depth:
             self.parts.append(data)
-
-
-@dataclass(frozen=True)
-class CheckResult:
-    status: Status
-    reason: str
 
 
 def make_session() -> requests.Session:
@@ -226,45 +154,16 @@ def ats_name(url: str) -> str:
         return "bamboohr"
     if host.endswith(".careers.hibob.com"):
         return "hibob"
-    if "workday" in host or "myworkdayjobs" in host:
-        return "workday"
-    if "greenhouse" in host:
-        return "greenhouse"
-    if "lever.co" in host:
-        return "lever"
-    if "ashbyhq" in host:
-        return "ashby"
-    if host.endswith(".oraclecloud.com"):
-        return "oracle"
-    if "eightfold" in host:
-        return "eightfold"
-    if "icims.com" in host:
-        return "icims"
-    if "smartrecruiters.com" in host:
-        return "smartrecruiters"
-    if "successfactors" in host or "sapfioritalent" in host:
-        return "successfactors"
+    for domain, provider in (
+        ("myworkdayjobs.com", "workday"), ("myworkdaysite.com", "workday"),
+        ("greenhouse.io", "greenhouse"), ("lever.co", "lever"), ("ashbyhq.com", "ashby"),
+        ("oraclecloud.com", "oracle"), ("eightfold.ai", "eightfold"), ("icims.com", "icims"),
+        ("smartrecruiters.com", "smartrecruiters"), ("successfactors.com", "successfactors"),
+        ("successfactors.eu", "successfactors"), ("sapfioritalent.com", "successfactors"),
+    ):
+        if host == domain or host.endswith("." + domain):
+            return provider
     return "generic"
-
-
-def readable_text(html: str) -> str:
-    parser = VisibleText()
-    try:
-        parser.feed(html)
-        parser.close()
-        content = " ".join(parser.parts)
-    except Exception:
-        # A malformed page should not become a failed check merely because its
-        # HTML cannot be parsed; matching the raw response is still safe.
-        content = html
-    return re.sub(r"\s+", " ", unescape(content)).casefold()
-
-
-def closed_phrase(text: str, provider: str) -> str | None:
-    for phrase in CLOSED_PHRASES["generic"] + CLOSED_PHRASES.get(provider, ()):
-        if phrase.casefold() in text:
-            return phrase
-    return None
 
 
 def workday_api_url(url: str) -> str | None:
@@ -298,12 +197,9 @@ def check_workday_api(session: requests.Session, url: str) -> CheckResult | None
         return None
 
     try:
-        response = session.get(endpoint, allow_redirects=True, timeout=(10, 30))
+        response = session.get(endpoint, allow_redirects=False, timeout=(10, 30))
     except requests.RequestException as error:
         return CheckResult("UNKNOWN", f"Workday API failed: {type(error).__name__}")
-
-    if response.status_code in {404, 410}:
-        return CheckResult("CLOSED", f"Workday API HTTP {response.status_code}")
 
     try:
         payload = response.json()
@@ -315,14 +211,6 @@ def check_workday_api(session: requests.Session, url: str) -> CheckResult | None
         if isinstance(job, dict) and job.get("id") and job.get("title"):
             return CheckResult("OPEN", "Workday API returned jobPostingInfo")
         return CheckResult("UNKNOWN", "Workday API returned 200 without a job posting")
-
-    # Deleted or no-longer-public Workday requisitions return this structured
-    # application error while their public SPA page misleadingly remains 200.
-    if response.status_code == 403 and isinstance(payload, dict):
-        error_code = str(payload.get("errorCode", "")).casefold()
-        message = str(payload.get("message", "")).casefold()
-        if error_code == "s22" and message == "permission denied":
-            return CheckResult("CLOSED", "Workday API S22: permission denied")
 
     return CheckResult("UNKNOWN", f"Workday API HTTP {response.status_code} (inconclusive)")
 
@@ -350,7 +238,11 @@ def smartrecruiters_api_url(url: str) -> str | None:
     if host != "jobs.smartrecruiters.com" or len(parts) != 2:
         return None
 
-    company, posting = parts
+    company, slug = parts
+    match = re.fullmatch(r"([0-9]+)(?:-[^/]+)?", slug)
+    if not match:
+        return None
+    posting = match[1]
     return urlunparse(
         ("https", "api.smartrecruiters.com", f"/v1/companies/{company}/postings/{posting}", "", "", "")
     )
@@ -359,9 +251,8 @@ def smartrecruiters_api_url(url: str) -> str | None:
 def check_public_ats_api(session: requests.Session, url: str, provider: str) -> CheckResult | None:
     """Classify public Greenhouse and SmartRecruiters postings via their APIs.
 
-    A 404/410 is a closure signal; other non-success statuses are inconclusive.
-    SmartRecruiters can retain details for expired jobs, so its successful
-    response must also be checked against the public posting page.
+    Confirm missing Greenhouse jobs against the board. SmartRecruiters can
+    retain expired jobs or reject a derived URL, so also check its public page.
     """
     endpoint = {
         "greenhouse": greenhouse_api_url,
@@ -371,12 +262,18 @@ def check_public_ats_api(session: requests.Session, url: str, provider: str) -> 
         return None
 
     try:
-        response = session.get(endpoint, allow_redirects=True, timeout=(10, 30))
+        response = session.get(endpoint, allow_redirects=False, timeout=(10, 30))
     except requests.RequestException as error:
         return CheckResult("UNKNOWN", f"{provider} API failed: {type(error).__name__}")
 
-    if response.status_code in {404, 410}:
-        return CheckResult("CLOSED", f"{provider} API HTTP {response.status_code}")
+    if provider == "greenhouse" and response.status_code == 404:
+        try:
+            missing = response.json()
+        except requests.JSONDecodeError:
+            missing = None
+        if (isinstance(missing, dict) and not missing.get("id") and missing.get("error") == "Job not found"
+                and missing.get("status") == 404 and greenhouse_board_exists(session, endpoint)):
+            return CheckResult("CLOSED", "Greenhouse reports a missing job on a live board")
     if response.status_code != 200:
         return CheckResult("UNKNOWN", f"{provider} API HTTP {response.status_code} (inconclusive)")
 
@@ -427,8 +324,8 @@ def check_careers_api(session: requests.Session, url: str, provider: str) -> Che
     if not isinstance(payload, dict):
         return unknown
     if response.status_code in {404, 410}:
-        if ((provider == "bamboohr" and payload.get("type") == "not_found")
-                or (provider == "hibob" and payload.get("message") == "Could not find resource")):
+        if ((provider == "bamboohr" and payload.get("type") == "not_found" and not payload.get("result"))
+                or (provider == "hibob" and payload.get("message") == "Could not find resource" and not payload.get("data"))):
             return CheckResult("CLOSED", f"{provider} API reports the requested posting is missing")
         return unknown
 
@@ -466,7 +363,7 @@ def check_oracle_api(session: requests.Session, url: str) -> CheckResult:
          "/hcmRestApi/resources/latest/recruitingCEJobRequisitionDetails", "", query, "")
     )
     try:
-        response = session.get(endpoint, allow_redirects=True, timeout=(10, 30))
+        response = session.get(endpoint, allow_redirects=False, timeout=(10, 30))
     except requests.RequestException as error:
         return CheckResult("UNKNOWN", f"Oracle API failed: {type(error).__name__}")
     if response.status_code != 200:
@@ -496,12 +393,11 @@ def check_ashby_page(url: str, html: str) -> CheckResult:
     )
     if parsed.hostname != "jobs.ashbyhq.com" or route is None:
         return CheckResult("UNKNOWN", "Unsupported Ashby job route")
-    match = re.search(r"\bwindow\.__appData\s*=\s*", html)
-    if match:
-        try:
-            payload, _ = json.JSONDecoder().raw_decode(html[match.end():])
-        except ValueError:
-            payload = None
+    page = JobPage()
+    page.feed(html)
+    page.close()
+    if len(page.ashby_states) == 1:
+        payload = page.ashby_states[0]
         if isinstance(payload, dict) and payload.get("maintenanceMode") is False:
             if "posting" in payload and payload["posting"] is None:
                 return CheckResult("CLOSED", "Ashby page explicitly returned posting: null")
@@ -515,7 +411,7 @@ def check_ashby_page(url: str, html: str) -> CheckResult:
     return CheckResult("UNKNOWN", "Ashby page has no conclusive posting data")
 
 
-class UltiProPage(HTMLParser):
+class UltiProPage(PublicMarkup):
     """Read the unavailable heading or the posting model on a UKG detail page."""
 
     def __init__(self) -> None:
@@ -523,14 +419,17 @@ class UltiProPage(HTMLParser):
         self.unavailable = False
         self.job = None
         self.in_script = False
-        self.template_depth = 0
 
     def handle_starttag(self, tag, attrs):
-        if tag in {"template", "noscript"}:
-            self.template_depth += 1
-        if self.template_depth:
-            return
-        attributes = dict(attrs)
+        # UKG reveals its entire PageContent container after initialization.
+        # Its actual unavailable heading and active posting model both live here.
+        fields = dict(attrs)
+        if (tag == "div" and fields.get("id") == "PageContent"
+                and re.fullmatch(r"\s*visibility\s*:\s*hidden\s*;?\s*", fields.get("style") or "", re.I)):
+            attrs = [(k, v) for k, v in attrs if k != "style"]
+        super().handle_starttag(tag, attrs)
+
+    def start(self, tag, attributes):
         if tag == "script":
             self.in_script = attributes.get("type") in (None, "text/javascript", "application/javascript")
         elif tag == "h3" and attributes.get("data-automation") == "opportunity-internal-only-message":
@@ -539,13 +438,11 @@ class UltiProPage(HTMLParser):
                 "Opportunity.OpportunityError.NotFoundErrorMessage",
             }
 
-    def handle_endtag(self, tag):
-        if tag in {"template", "noscript"} and self.template_depth:
-            self.template_depth -= 1
+    def end(self, tag):
         if tag == "script":
             self.in_script = False
 
-    def handle_data(self, data):
+    def data(self, data):
         if self.in_script:
             match = re.search(r"\bnew US\.Opportunity\.CandidateOpportunityDetail\(\s*", data)
             if match:
@@ -570,7 +467,7 @@ def check_ultipro_page(url: str, response: requests.Response) -> CheckResult:
     if key is None or key != ultipro_posting_key(response.url):
         return CheckResult("UNKNOWN", "UltiPro did not return the requested opportunity route")
     if response.status_code in {404, 410}:
-        return CheckResult("CLOSED", f"UltiPro opportunity HTTP {response.status_code}")
+        return check_missing_page(response)
     if response.status_code != 200:
         return CheckResult("UNKNOWN", f"UltiPro HTTP {response.status_code}")
 
@@ -587,29 +484,33 @@ def check_ultipro_page(url: str, response: requests.Response) -> CheckResult:
     return CheckResult("UNKNOWN", "UltiPro page has no conclusive posting state")
 
 
-class SmartRecruitersExpiredButton(HTMLParser):
+class SmartRecruitersExpiredButton(PublicMarkup):
     """Read the expired application control, not text in a job description."""
 
     def __init__(self) -> None:
         super().__init__()
-        self.in_disabled_button = False
+        self.disabled = None
         self.parts: list[str] = []
         self.expired = False
+        self.can_apply = False
 
-    def handle_starttag(self, tag: str, attrs: list[tuple[str, str | None]]) -> None:
+    def start(self, tag, fields) -> None:
         if tag == "button":
-            self.in_disabled_button = "disabled" in dict(attrs)
+            self.disabled = "disabled" in fields
             self.parts = []
 
-    def handle_data(self, data: str) -> None:
-        if self.in_disabled_button:
+    def data(self, data: str) -> None:
+        if self.disabled is not None:
             self.parts.append(data)
 
-    def handle_endtag(self, tag: str) -> None:
-        if tag == "button" and self.in_disabled_button:
+    def end(self, tag: str) -> None:
+        if tag == "button" and self.disabled is not None:
             label = re.sub(r"\s+", " ", "".join(self.parts)).strip().casefold()
-            self.expired |= label in {"sorry, this job has expired", "désolé, ce poste a expiré"}
-            self.in_disabled_button = False
+            if self.disabled:
+                self.expired |= label in {"sorry, this job has expired", "désolé, ce poste a expiré"}
+            else:
+                self.can_apply |= label in {"i'm interested", "i’m interested", "apply", "postuler"}
+            self.disabled = None
 
 
 def check_phenom_page(url: str, html: str) -> CheckResult | None:
@@ -635,22 +536,6 @@ def check_phenom_page(url: str, html: str) -> CheckResult | None:
     return CheckResult("UNKNOWN", "Phenom page has no conclusive posting state")
 
 
-def redirect_is_search_or_landing(original: str, final: str, provider: str) -> bool:
-    if provider not in KNOWN_ATS or original == final:
-        return False
-
-    source = urlparse(original)
-    target = urlparse(final)
-    if source.hostname != target.hostname:
-        return False
-
-    path = target.path.rstrip("/").casefold()
-    return (
-        any(part in path for part in SEARCH_PATH_PARTS)
-        or path in {"", "/", "/en-us", "/en-ca", "/fr-ca", "/jobs", "/careers"}
-    )
-
-
 def check_missing_job_redirect(url: str, response: requests.Response) -> CheckResult | None:
     source = urlparse(url)
     rule = MISSING_JOB_REDIRECTS.get(source.hostname)
@@ -672,9 +557,33 @@ def check_missing_job_redirect(url: str, response: requests.Response) -> CheckRe
     if target_path == source_path:
         return None
     if (response.status_code == 200 and target_path == route[1]
+            and parameter not in parse_qs(source.query, keep_blank_values=True)
             and parse_qs(target.query).get(parameter) == [value or route[2]]):
         return CheckResult("CLOSED", f"Job board reported a missing posting: {response.url}")
     return CheckResult("UNKNOWN", f"Inconclusive job redirect: {response.url}")
+
+
+def is_job_detail(url: str, provider: str) -> bool:
+    parsed = urlparse(url)
+    path = parsed.path.rstrip("/")
+    if provider == "ashby":
+        return bool(re.fullmatch(rf"/[^/]+/{JOB_UUID}(?:/application)?", path))
+    if provider == "lever":
+        return bool(re.fullmatch(rf"/[^/]+/{JOB_UUID}(?:/apply)?", path))
+    if provider == "smartrecruiters":
+        return smartrecruiters_api_url(url) is not None
+    if provider == "workday":
+        return workday_api_url(url) is not None
+    if parsed.hostname in MISSING_JOB_REDIRECTS:
+        # check_missing_job_redirect has already validated this route.
+        return True
+    if (parsed.hostname or "").endswith(".applytojob.com"):
+        return bool(re.fullmatch(r"/apply/[A-Za-z0-9]+/[^/]+", path))
+    if (parsed.hostname or "").endswith((".recruitee.com", ".breezy.hr")):
+        return bool(re.fullmatch(r"/[op]/[^/]+", path))
+    if (parsed.hostname or "").endswith(".taleo.net"):
+        return path.endswith("/jobdetail.ftl") and bool(re.fullmatch(r"[0-9]+", parse_qs(parsed.query).get("job", [""])[0]))
+    return bool(re.search(r"/jobs?/[^/]*[0-9][^/]*(?:/|$)", path, re.I))
 
 
 def check_url(
@@ -684,11 +593,16 @@ def check_url(
     public_api_session: requests.Session | None = None,
 ) -> CheckResult:
     """Return CLOSED only when there is a high-confidence closure signal."""
+    api = public_api_session or make_public_api_session()
+    company_result = check_company_job(session, api, url)
+    if company_result is not None:
+        return company_result
     provider = ats_name(url)
+    host = urlparse(url).hostname
     if provider in {"bamboohr", "hibob"}:
-        return check_careers_api(public_api_session or make_public_api_session(), url, provider)
+        return check_careers_api(api, url, provider)
     if provider == "oracle":
-        return check_oracle_api(public_api_session or make_public_api_session(), url)
+        return check_oracle_api(api, url)
     workday_result = None
     if provider == "workday":
         workday_result = check_workday_api(workday_session or make_workday_session(), url)
@@ -696,7 +610,7 @@ def check_url(
             return workday_result
 
     public_api_result = check_public_ats_api(
-        public_api_session or make_public_api_session(), url, provider
+        api, url, provider
     )
     if public_api_result is not None and (
         public_api_result.status == "CLOSED"
@@ -704,14 +618,9 @@ def check_url(
     ):
         return public_api_result
 
-    try:
-        # GET is required even when HEAD returns 200: most ATS closure messages
-        # exist only in the page body, and several providers reject HEAD.
-        response = session.get(url, allow_redirects=True, timeout=(10, 30))
-    except requests.RequestException as error:
-        if workday_result is not None:
-            return workday_result
-        return CheckResult("UNKNOWN", f"Request failed: {type(error).__name__}")
+    response = fetch_job_page(session, url)
+    if isinstance(response, CheckResult):
+        return workday_result or response
 
     # iCIMS occasionally serves a CloudFront human-verification page (405) to
     # browser-like headers, even though its public job endpoint remains
@@ -730,8 +639,21 @@ def check_url(
     if redirect_result is not None:
         return redirect_result
 
+    source, target = urlparse(url), urlparse(response.url)
+    source_path, target_path = source.path.rstrip("/"), target.path.rstrip("/")
+    if provider == "ashby":
+        source_path = source_path.removesuffix("/application")
+        target_path = target_path.removesuffix("/application")
+    if host == "ats.rippling.com":
+        locale = r"^/[a-z]{2}-[A-Z]{2}(?=/[^/]+/jobs/)"
+        source_path, target_path = re.sub(locale, "", source_path), re.sub(locale, "", target_path)
+    if (source.netloc.casefold() != target.netloc.casefold() or source_path != target_path
+            or not is_job_detail(url, provider)):
+        return CheckResult("UNKNOWN", "Could not confirm the requested job detail route")
+    if source.query != target.query and provider != "ashby":
+        return CheckResult("UNKNOWN", "Redirect changed the job page query")
     if response.status_code in {404, 410}:
-        return CheckResult("CLOSED", f"HTTP {response.status_code}")
+        return check_missing_page(response)
     if response.status_code in {401, 403, 408, 429} or response.status_code >= 500:
         return CheckResult("UNKNOWN", f"HTTP {response.status_code} (not treated as closed)")
     if response.status_code >= 400:
@@ -741,14 +663,13 @@ def check_url(
         # Board/login pages can also have null posting data; validate the final route.
         return check_ashby_page(response.url, response.text)
 
-    if redirect_is_search_or_landing(url, response.url, provider):
-        return CheckResult("CLOSED", f"Redirected to ATS search/landing page: {response.url}")
-
     if provider == "smartrecruiters":
         parser = SmartRecruitersExpiredButton()
         parser.feed(response.text)
         parser.close()
         if parser.expired:
+            if parser.can_apply:
+                return CheckResult("UNKNOWN", "SmartRecruiters returned conflicting application controls")
             return CheckResult("CLOSED", "SmartRecruiters application button says this job has expired")
         # Generic closure phrases may occur in descriptions or hidden UI text.
         # Only the provider's explicit application control overrides its data.
@@ -760,34 +681,30 @@ def check_url(
     if phenom_result is not None:
         return phenom_result
 
-    phrase = closed_phrase(readable_text(response.text), provider)
-    if phrase:
-        return CheckResult("CLOSED", f"Closed-page message: {phrase!r} ({provider})")
+    # A closed phrase can appear in a description, FAQ, or example. Only use
+    # it as a generic signal when it is the entire visible page message.
+    page = JobPage()
+    page.feed(response.text)
+    page.close()
+    message = " ".join(" ".join(page.parts).casefold().split()).rstrip(".!")
+    if (not page.links and not page.postings
+            and message in CLOSED_PHRASES["generic"] + CLOSED_PHRASES.get(provider, ())):
+        return CheckResult("CLOSED", f"Job page displays only the closure message {message!r}")
     if workday_result is not None:
         # A Workday 200 HTML response is only its SPA shell, not proof that the
         # requisition exists. Preserve the API's inconclusive result instead.
         return workday_result
     if public_api_result is not None:
         return public_api_result
-    return CheckResult("OPEN", "No closure signal")
-
-
-def only_expected_replacements(before: str, after: str, replacements: int) -> bool:
-    """Ensure this script cannot make a formatting-only listing-file diff."""
-    before_lines = before.splitlines(keepends=True)
-    after_lines = after.splitlines(keepends=True)
-    if len(before_lines) != len(after_lines):
-        return False
-
-    made = 0
-    for old_line, new_line in zip(before_lines, after_lines):
-        if old_line == new_line:
-            continue
-        expected_line, line_replacements = APPLY_LINK.subn("Closed🔒", old_line)
-        if not line_replacements or new_line != expected_line:
-            return False
-        made += line_replacements
-    return made == replacements
+    references = list(page.postings)
+    if host in MISSING_JOB_REDIRECTS and page.job_title:
+        references.append(page.canonical_url)
+    for reference in references:
+        if isinstance(reference, str):
+            link = urlparse(reference)
+            if link.hostname == target.hostname and link.path.rstrip("/") in {source_path, target.path.rstrip("/")}:
+                return CheckResult("OPEN", "Page identifies the requested job")
+    return CheckResult("UNKNOWN", "No conclusive posting state")
 
 
 def table_bounds(document: str, listing_file: ListingFile) -> tuple[int, int]:
@@ -803,47 +720,111 @@ def table_bounds(document: str, listing_file: ListingFile) -> tuple[int, int]:
     start = document.find(listing_file.begin_marker)
     content_start = start + len(listing_file.begin_marker)
     finish = document.find(listing_file.end_marker, content_start)
+    if finish < content_start:
+        raise RuntimeError(f"{listing_file.path}: end marker precedes begin marker")
     return content_start, finish
 
 
+def apply_badges(document: str, listing_file: ListingFile):
+    """Yield exact badge spans only inside the Apply cells of the listings table."""
+    start, end = table_bounds(document, listing_file)
+    header = ["Company", "Role", "Location", "Apply", "Date Posted"]
+    lines = document[start:end].splitlines(keepends=True)
+    offset = start
+    in_table = False
+    in_comment = False
+    fence = ""
+    for index, line in enumerate(lines):
+        stripped = line.strip()
+        cells = split_markdown_row(line)
+        if not in_table:
+            if fence:
+                if len(stripped) >= len(fence) and not stripped.strip(fence[0]):
+                    fence = ""
+            elif in_comment or stripped.startswith("<!--"):
+                in_comment = "-->" not in stripped
+            elif match := re.match(r"^\s*(`{3,}|~{3,})", line):
+                fence = match[1]
+            elif cells and [c.strip() for c in cells] == header:
+                divider = split_markdown_row(lines[index + 1]) if index + 1 < len(lines) else None
+                if not divider or len(divider) != 5 or not all(re.fullmatch(r":?-{3,}:?", c.strip()) for c in divider):
+                    raise RuntimeError(f"{listing_file.path}: invalid listing table divider")
+                in_table = True
+        elif cells is None:
+            break
+        elif len(cells) == 5 and all(c.strip() for c in cells):
+            cell = cells[3]
+            badge = APPLY_LINK.fullmatch(cell.strip())
+            if badge:
+                indent = len(line) - len(line.lstrip())
+                pos = offset + indent + 1 + sum(len(c) + 1 for c in cells[:3]) + len(cell) - len(cell.lstrip())
+                if not document.startswith(badge[0], pos):
+                    raise RuntimeError(f"{listing_file.path}: Apply cell offset mismatch")
+                yield pos, pos + len(badge[0]), badge[1]
+        offset += len(line)
+    if not in_table:
+        raise RuntimeError(f"{listing_file.path}: missing listings table header")
+
+
+def check_batch(urls):
+    with make_session() as browser, make_workday_session() as workday, make_public_api_session() as api:
+        results = {}
+        for url in urls:
+            time.sleep(0.5)
+            try:
+                results[url] = check_url(browser, url, workday, api)
+            except (ValueError, AssertionError) as error:
+                results[url] = CheckResult("UNKNOWN", f"Could not parse posting: {type(error).__name__}")
+        return results
+
+
 def main() -> None:
-    session = make_session()
-    workday_session = make_workday_session()
-    public_api_session = make_public_api_session()
+    snapshots = {}
+    badges = {}
+    for listing in LISTING_FILES:
+        # Decode bytes directly so even mixed line endings survive a badge edit.
+        snapshots[listing] = listing.path.read_bytes().decode("utf-8")
+        badges[listing] = list(apply_badges(snapshots[listing], listing))
+    urls = dict.fromkeys(url for matches in badges.values() for _, _, url in matches)
+    results = check_batch(urls)
+    candidates = [url for url in urls if results[url].status == "CLOSED"]
+    for url, confirmation in check_batch(candidates).items():
+        if confirmation != results[url]:
+            results[url] = CheckResult("UNKNOWN", "Closure was not confirmed on the second check")
+
     report_lines = ["# Link Check Report", ""]
     total_changed = 0
-    checked_urls: dict[str, CheckResult] = {}
-
-    for listing_file in LISTING_FILES:
-        original = listing_file.path.read_text(encoding="utf-8")
-        content_start, finish = table_bounds(original, listing_file)
-        table = original[content_start:finish]
-        changed = 0
-        report_lines.extend((f"## {listing_file.path}", ""))
-
-        def replace_if_closed(match: re.Match[str]) -> str:
-            nonlocal changed
-            url = match.group(1)
-            result = checked_urls.get(url)
-            if result is None:
-                time.sleep(0.5)  # polite rate limiting across job boards
-                result = check_url(session, url, workday_session, public_api_session)
-                checked_urls[url] = result
+    updates = {}
+    for listing, matches in badges.items():
+        report_lines.extend((f"## {listing.path}", ""))
+        document = snapshots[listing]
+        parts = []
+        last = 0
+        for start, end, url in matches:
+            result = results[url]
             report_lines.append(f"- {url} → {result.status} ({result.reason})")
             if result.status == "CLOSED":
-                changed += 1
-                return "Closed🔒"
-            return match.group(0)
+                parts.extend((document[last:start], "Closed🔒"))
+                last = end
+                total_changed += 1
+        if parts:
+            updates[listing] = "".join(parts) + document[last:]
 
-        updated_table = APPLY_LINK.sub(replace_if_closed, table)
-        updated = original[:content_start] + updated_table + original[finish:]
-        if changed and not only_expected_replacements(original, updated, changed):
-            raise RuntimeError(
-                f"Refusing to write {listing_file.path}: unexpected non-link change detected"
-            )
-        if changed:
-            listing_file.path.write_text(updated, encoding="utf-8")
-            total_changed += changed
+    for listing in updates:
+        if listing.path.read_bytes() != snapshots[listing].encode("utf-8"):
+            raise RuntimeError(f"{listing.path} changed during the check; rerun on the current listings")
+    for listing, updated in updates.items():
+        tmp = NamedTemporaryFile(dir=listing.path.parent, delete=False)
+        staged = Path(tmp.name)
+        try:
+            with tmp:
+                tmp.write(updated.encode("utf-8"))
+            copymode(listing.path, staged)
+            if listing.path.read_bytes() != snapshots[listing].encode("utf-8"):
+                raise RuntimeError(f"{listing.path} changed before writing; rerun on the current listings")
+            staged.replace(listing.path)
+        finally:
+            staged.unlink(missing_ok=True)
 
     REPORT.write_text("\n".join(report_lines) + "\n", encoding="utf-8")
     if total_changed:
