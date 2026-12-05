@@ -115,8 +115,8 @@ I’ll post as soon as companies open 2026 internship applications.
 | Generac | Software Engineer Intern | Toronto, ON | Closed🔒 | Jul 21, 2026 | 
  | Ciena | Routing/IP Software Developer Intern | Ottawa, ON | Closed🔒 | Jul 21, 2026 | 
  | Generac | Data Science Intern | Toronto, ON | Closed🔒 | Jul 21, 2026 |
-| Google | Student Researcher, BS/MS | Waterloo, ON | [![Apply](https://img.shields.io/badge/-Apply-blue?style=for-the-badge)](https://www.google.com/about/careers/applications/jobs/results/113855697199735494) | Jul 20, 2026 | 
- | ↳ | Student Researcher, PHD | Waterloo, ON | [![Apply](https://img.shields.io/badge/-Apply-blue?style=for-the-badge)](https://www.google.com/about/careers/applications/jobs/results/128430823337534150) | Jul 20, 2026 |
+| Google | Student Researcher, BS/MS | Waterloo, ON | Closed🔒 | Jul 20, 2026 | 
+ | ↳ | Student Researcher, PHD | Waterloo, ON | Closed🔒 | Jul 20, 2026 |
 | Telesat | User Terminal Engineering Co-op | Ottawa, ON | Closed🔒 | Jul 20, 2026 | 
  | Ciena | Photonic Hardware Intern | Ottawa, ON | Closed🔒 | Jul 20, 2026 | 
  | Sun Life | Student Associate Data Engineer | Toronto, ON / Waterloo, ON | Closed🔒 | Jul 20, 2026 |
@@ -125,9 +125,9 @@ I’ll post as soon as companies open 2026 internship applications.
 | CAE | AI Intern | Montreal, QC | Closed🔒 | Jul 16, 2026 | 
  | ↳ | Data Specialist Intern | Montreal, QC | Closed🔒 | Jul 16, 2026 |
 | Aptiv | Intern Associate Engineer, Cloud  | Kanata, ON | Closed🔒 | Jul 16, 2026 | 
-| Global Relay | AI Developer Co-op | Vancouver, BC | [![Apply](https://img.shields.io/badge/-Apply-blue?style=for-the-badge)](https://www.globalrelay.com/careers/jobs?gh_jid=6112675004) | Jul 14, 2026 | 
-| ↳ | Frontend Software Developer Co-op, Information Archiving | Vancouver, BC | [![Apply](https://img.shields.io/badge/-Apply-blue?style=for-the-badge)](https://www.globalrelay.com/careers/jobs?gh_jid=6109928004) | Jul 14, 2026 | 
-| ↳ | C# Developer Co-op | Vancouver, BC | [![Apply](https://img.shields.io/badge/-Apply-blue?style=for-the-badge)](https://www.globalrelay.com/careers/jobs?gh_jid=6112691004) | Jul 14, 2026 | 
+| Global Relay | AI Developer Co-op | Vancouver, BC | Closed🔒 | Jul 14, 2026 | 
+| ↳ | Frontend Software Developer Co-op, Information Archiving | Vancouver, BC | Closed🔒 | Jul 14, 2026 | 
+| ↳ | C# Developer Co-op | Vancouver, BC | Closed🔒 | Jul 14, 2026 | 
  | PartnerRe | Business Data Analyst Co-op | Toronto, ON | Closed🔒 | Jul 14, 2026 | 
  | TMX Group | Software Engineer Intern | Toronto, ON | Closed🔒 | Jul 14, 2026 | 
  | McKesson | AI & Strategic Analytics Intern | Mississauga, ON | Closed🔒 | Jul 14, 2026 |
@@ -219,7 +219,7 @@ I’ll post as soon as companies open 2026 internship applications.
 | ↳ | Engineering Quality Intern | Vancouver, BC | Closed🔒 | Jun 8, 2026 |
 | ↳ | Configuration and Data Management Intern | Vancouver, BC | Closed🔒 | Jun 8, 2026 |
 | ↳ | Co-Console Analyst Intern | Vancouver, BC | Closed🔒 | Jun 8, 2026 |
-| Microsoft | Data Center Technician Intern | Toronto, ON | [![Apply](https://img.shields.io/badge/-Apply-blue?style=for-the-badge)](https://apply.careers.microsoft.com/careers/job/1970393556867685) | Jun 8, 2026 |
+| Microsoft | Data Center Technician Intern | Toronto, ON | Closed🔒 | Jun 8, 2026 |
 | General Motors | Engineering Operations Co-op, Equipment and Maintenance Systems | Oshawa, ON | Closed🔒 | Jun 8, 2026 |
 | Seaspan | Digital Ship Analytics Intern | Vancouver, BC | Closed🔒 | Jun 8, 2026 |
 | ↳ | Digital Ship Intern | Vancouver, BC | Closed🔒 | Jun 8, 2026 |
@@ -387,7 +387,7 @@ I’ll post as soon as companies open 2026 internship applications.
 | ↳ | Software Developer Co-op | Waterloo, ON / Ottawa, ON | Closed🔒 | May 6, 2026 |
 | General Dynamics UK | Software Engineering Developer Co-op | Calgary, AB | Closed🔒 | May 6, 2026 |
 | Nokia | Incubation Developer Co-op/Intern | Ottawa, ON | Closed🔒 | May 6, 2026 |
-| D2L | Software Developer Co-op | Kitchener, ON | [![Apply](https://img.shields.io/badge/-Apply-blue?style=for-the-badge)](https://www.d2l.com/careers/jobs/?job_id=7890294&gh_jid=7890294) | May 6, 2026 |
+| D2L | Software Developer Co-op | Kitchener, ON | Closed🔒 | May 6, 2026 |
 | RTX | Engine Control System Simulation Developer Intern | Longueuil, QC | Closed🔒 | May 6, 2026 |
 | Kinaxis | Software Developer Co-op/Intern, Core Algorithms | Ottawa, ON | Closed🔒 | May 6, 2026 |
 | Varian | Software Developer Co-op | Winnipeg, MB | Closed🔒 | May 5, 2026 |
