@@ -50,8 +50,8 @@ It will open a PR automatically.
 
 | Company | Role | Location | Apply | Date Posted |
 |--------|------|----------|:-----:|--------------|
-| WSP | Web Developer Intern (Winter 2027) | Vancouver, BC | [![Apply](https://img.shields.io/badge/-Apply-blue?style=for-the-badge)](https://emit.fa.ca3.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_2001/job/100625) | Dec 3, 2026 | 
- | 4AG Robotics | Multidisciplinary Data Analyst Co-op (Winter 2027) | British Columbia, Canada | [![Apply](https://img.shields.io/badge/-Apply-blue?style=for-the-badge)](https://ats.rippling.com/4ag/jobs/c2c0e361-db18-452c-a7b2-d41f4ec0aacc) | Dec 3, 2026 | 
+| WSP | Web Developer Intern (Winter 2027) | Vancouver, BC | Closed🔒 | Dec 3, 2026 | 
+ | 4AG Robotics | Multidisciplinary Data Analyst Co-op (Winter 2027) | Remote, Canada | [![Apply](https://img.shields.io/badge/-Apply-blue?style=for-the-badge)](https://ats.rippling.com/4ag/jobs/c2c0e361-db18-452c-a7b2-d41f4ec0aacc) | Dec 3, 2026 | 
  | ↳ | Robotics Software Co-op (Winter 2027) | Salmon Arm, BC | [![Apply](https://img.shields.io/badge/-Apply-blue?style=for-the-badge)](https://ats.rippling.com/4ag/jobs/216e770d-264b-49bf-a67f-e87130de2077) | Dec 3, 2026 | 
  | Huawei | Researcher Intern, Physical AI | Montreal, QC | [![Apply](https://img.shields.io/badge/-Apply-blue?style=for-the-badge)](https://huaweicanada.recruitee.com/o/intern-researcher-physical-ai-1) | Dec 3, 2026 | 
  | Qualcomm | AI/ML Research Intern (Summer 2027) | Markham, ON | [![Apply](https://img.shields.io/badge/-Apply-blue?style=for-the-badge)](https://qualcomm.eightfold.ai/careers/job/446722470696) | Dec 3, 2026 |
