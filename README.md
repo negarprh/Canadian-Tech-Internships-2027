@@ -50,6 +50,13 @@ It will open a PR automatically.
 
 | Company | Role | Location | Apply | Date Posted |
 |--------|------|----------|:-----:|--------------|
+| CIBC | Payments Associate Intern, Master’s Student (Summer 2027) | Toronto, ON | [![Apply](https://img.shields.io/badge/-Apply-blue?style=for-the-badge)](https://cibc.wd3.myworkdayjobs.com/campus/job/Toronto-ON/Payments--Alternate-Solutions-Group--Summer-2027-Associate_2619549) | Dec 4, 2026 | 
+ | Hammond Power Solutions | Software Developer, AI Co-op (Winter 2027) | Guelph, ON | [![Apply](https://img.shields.io/badge/-Apply-blue?style=for-the-badge)](https://recruiting.ultipro.ca/HAM5000HAMM/JobBoard/d886e470-2a21-498f-9532-54d7b09cb302/OpportunityDetail?opportunityId=2c69a2b5-1c1a-42cf-8ade-e9c1e0822ab6) | Dec 4, 2026 | 
+ | Hammond Power Solutions | Simulation Platform Developer Co-op (Winter 2027) | Guelph, ON | [![Apply](https://img.shields.io/badge/-Apply-blue?style=for-the-badge)](https://recruiting.ultipro.ca/HAM5000HAMM/JobBoard/d886e470-2a21-498f-9532-54d7b09cb302/OpportunityDetail?opportunityId=9c46ab82-0c7f-409b-82df-c1360984d7d5) | Dec 4, 2026 | 
+ | Kawartha Dairy | Sales Analytics Student Intern (Summer 2027) | Kawartha Lakes, ON | [![Apply](https://img.shields.io/badge/-Apply-blue?style=for-the-badge)](https://kawartha.bamboohr.com/careers/694/) | Dec 4, 2026 | 
+ | Huawei | Engineer Intern, Research | Markham, ON | [![Apply](https://img.shields.io/badge/-Apply-blue?style=for-the-badge)](https://huaweicanada.recruitee.com/o/intern-engineer-research) | Dec 4, 2026 | 
+ | Hammond Power Solutions | HRIS & Data Analytics Co-op (Winter 2027) | Guelph, ON | [![Apply](https://img.shields.io/badge/-Apply-blue?style=for-the-badge)](https://recruiting.ultipro.ca/HAM5000HAMM/JobBoard/d886e470-2a21-498f-9532-54d7b09cb302/OpportunityDetail?opportunityId=e30ceaf5-d981-44b4-9348-bd71f8ae6a63) | Dec 4, 2026 | 
+ | Bank of Montreal | Workforce Analyst Co-op Intern (Winter 2027) | Toronto, ON | [![Apply](https://img.shields.io/badge/-Apply-blue?style=for-the-badge)](https://bmo.wd3.myworkdayjobs.com/Privileged/job/Toronto-ON-CAN/Workforce-Analyst--Winter-2027--Co-op-Internship----8-Months_R260031954) | Dec 4, 2026 |
 | WSP | Web Developer Intern (Winter 2027) | Vancouver, BC | Closed🔒 | Dec 3, 2026 | 
  | 4AG Robotics | Multidisciplinary Data Analyst Co-op (Winter 2027) | Remote, Canada | [![Apply](https://img.shields.io/badge/-Apply-blue?style=for-the-badge)](https://ats.rippling.com/4ag/jobs/c2c0e361-db18-452c-a7b2-d41f4ec0aacc) | Dec 3, 2026 | 
  | ↳ | Robotics Software Co-op (Winter 2027) | Salmon Arm, BC | [![Apply](https://img.shields.io/badge/-Apply-blue?style=for-the-badge)](https://ats.rippling.com/4ag/jobs/216e770d-264b-49bf-a67f-e87130de2077) | Dec 3, 2026 | 
