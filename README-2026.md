@@ -335,7 +335,7 @@ I’ll post as soon as companies open 2026 internship applications.
 | ↳ | Software Engineer Co-op, Software Engineer | Toronto, ON | Closed🔒 | May 14, 2026 |
 | ↳ | Software Engineer Co-op | Waterloo, ON | Closed🔒 | May 14, 2026 |
 | ↳ | Software Engineering Co-op | Waterloo, ON | Closed🔒 | May 14, 2026 |
-| Cohere | Machine Learning Intern/Co-op | Remote, Canada | [![Apply](https://img.shields.io/badge/-Apply-blue?style=for-the-badge)](https://jobs.ashbyhq.com/cohere/36d1f52f-8270-4652-adf5-5303a0ff341b/application) | May 13, 2026 |
+| Cohere | Machine Learning Intern/Co-op | Remote, Canada | Closed🔒 | May 13, 2026 |
 | Trane Technologies | AI Intern, Brainbox AI | Montreal, QC | Closed🔒 | May 13, 2026 |
 | CIBC | Software/Application Developer Co-op | Toronto, ON | Closed🔒 | May 13, 2026 |
 | Motorola | Design Technologist Co-op | Toronto, ON / Vancouver, BC | Closed🔒 | May 13, 2026 |
@@ -455,7 +455,7 @@ I’ll post as soon as companies open 2026 internship applications.
 | Trane Technologies | Brainbox AI Intern | Montreal, QC | Closed🔒 | May 2, 2026 |
 | Caterpillar | Software Designer Intern | Laval, QC | Closed🔒 | May 1, 2026 |
 | Cohere | Software Engineer Intern | Remote, Canada | Closed🔒 | May 1, 2026 |
-| ↳ | Research Internship | Remote, Canada | [![Apply](https://img.shields.io/badge/-Apply-blue?style=for-the-badge)](https://jobs.ashbyhq.com/cohere/73bd3e2b-6597-4124-b64b-1e5dbc32e785/) | May 1, 2026 |
+| ↳ | Research Internship | Remote, Canada | Closed🔒 | May 1, 2026 |
 | RBC | Data Analyst Intern, Private Banking | Toronto, ON | Closed🔒 | May 1, 2026 |
 | ↳ | Insurance, Product Analyst Co-op | Mississauga, ON | Closed🔒 | May 1, 2026 |
 | General Dynamics UK | Software Developer Co-op | Ottawa, ON | Closed🔒 | May 1, 2026 |
