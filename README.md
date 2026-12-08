@@ -94,7 +94,7 @@ It will open a PR automatically.
 | ↳ | Product Associate Co-op Intern (Summer 2027) | Toronto, ON | [![Apply](https://img.shields.io/badge/-Apply-blue?style=for-the-badge)](https://bmo.wd3.myworkdayjobs.com/Privileged/job/Toronto-ON-CAN/Product-Associate--Summer-2027--Co-op-Internship----4-Months_R260031145-2) | Nov 27, 2026 |
 | CAE | Business Intelligence and Applied AI Intern (Winter 2027) | Montreal, QC | [![Apply](https://img.shields.io/badge/-Apply-blue?style=for-the-badge)](https://cae.wd3.myworkdayjobs.com/career/job/Montreal-St-Laurent/C-GSS-157-Business-Intelligence-and-Applied-AI-Intern---Sustainable-Procurement_124528) | Nov 26, 2026 |
 | TMX Group | Data Analyst Intern (Winter 2027) | Toronto, ON | [![Apply](https://img.shields.io/badge/-Apply-blue?style=for-the-badge)](https://tmx.wd3.myworkdayjobs.com/TMX_Careers/job/Toronto---100-Adelaide-St-W/Canadian-Capital-Markets---Data-Analyst-Intern_R-6758) | Nov 26, 2026 |
-| Tecsys | Developer Intern | Montreal, QC | [![Apply](https://img.shields.io/badge/-Apply-blue?style=for-the-badge)](https://apply.workable.com/tecsys/j/B6D2B7128A/) | Nov 25, 2026 |
+| Tecsys | Developer Intern | Montreal, QC | Closed🔒 | Nov 25, 2026 |
 | ABB | Software Engineer Intern (Winter 2027) | Dorval, QC | Closed🔒 | Nov 25, 2026 |
 | KPMG | Junior Risk Analyst Intern | Toronto, ON | [![Apply](https://img.shields.io/badge/-Apply-blue?style=for-the-badge)](https://careers.kpmg.ca/jobs/38148?icims=1&lang=en-us) | Nov 24, 2026 |
 | Altera | Embedded Solutions Intern | Toronto, ON | [![Apply](https://img.shields.io/badge/-Apply-blue?style=for-the-badge)](https://altera.wd1.myworkdayjobs.com/altera/job/Toronto-Ontario-Canada/Embedded-Solutions-Intern_R03512) | Nov 24, 2026 |
@@ -108,11 +108,11 @@ It will open a PR automatically.
 | ↳ | Engineering Student Intern, Python Test Data Processing (Winter 2027) | Sainte-Anne-de-Bellevue, QC | Closed🔒 | Nov 20, 2026 |
 | Method | Product Management Intern (Summer 2027) | Remote, Canada | [![Apply](https://img.shields.io/badge/-Apply-blue?style=for-the-badge)](https://job-boards.greenhouse.io/method/jobs/8207585003) | Nov 20, 2026 | 
  |  ↳  | Engineering Resident Intern | Remote, Canada | [![Apply](https://img.shields.io/badge/-Apply-blue?style=for-the-badge)](https://job-boards.greenhouse.io/method/jobs/8208724003) | Nov 20, 2026 | 
- | Flare | Software Developer Intern (Winter 2027) | Montreal, QC | [![Apply](https://img.shields.io/badge/-Apply-blue?style=for-the-badge)](https://flare.bamboohr.com/careers/29/) | Nov 20, 2026 |
+ | Flare | Software Developer Intern (Winter 2027) | Montreal, QC | Closed🔒 | Nov 20, 2026 |
 | Honeywell Aerospace | Artificial Intelligence Engineer Intern | Kanata, ON | [![Apply](https://img.shields.io/badge/-Apply-blue?style=for-the-badge)](https://icfcjb.fa.ocs.oraclecloud.com/hcmUI/CandidateExperience/en/sites/Aerospace/job/127878) | Nov 20, 2026 |
 | Amii | Machine Learning Resident | Edmonton, AB | [![Apply](https://img.shields.io/badge/-Apply-blue?style=for-the-badge)](https://amii.bamboohr.com/careers/254/) | Nov 20, 2026 | 
  | Microsoft | Research Intern, AI Serving Systems and Hardware | Vancouver, BC | [![Apply](https://img.shields.io/badge/-Apply-blue?style=for-the-badge)](https://apply.careers.microsoft.com/careers/job/1970393557076203) | Nov 20, 2026 | 
- | Mackenzie Investments | AI Program Intern (Winter 2027) | Toronto, ON | [![Apply](https://img.shields.io/badge/-Apply-blue?style=for-the-badge)](https://careersen-mackenzieinvestments.icims.com/jobs/6446/job?mobile=true&needsRedirect=false) | Nov 20, 2026 | 
+ | Mackenzie Investments | AI Program Intern (Winter 2027) | Toronto, ON | Closed🔒 | Nov 20, 2026 | 
  | EUNA Solutions | Associate AI-Enablement Developer Co-op (Winter 2027) | Oakville, ON | [![Apply](https://img.shields.io/badge/-Apply-blue?style=for-the-badge)](https://euna.bamboohr.com/careers/822/) | Nov 19, 2026 |
 | Horizon Trading Solutions | Java Developer Intern | Montreal, QC | [![Apply](https://img.shields.io/badge/-Apply-blue?style=for-the-badge)](https://job-boards.eu.greenhouse.io/horizontradingsolutions/jobs/5011271101) | Nov 19, 2026 | 
  | Georgian Partners Growth | Physical AI and Robotics Intern (Summer 2027) | Toronto, ON | [![Apply](https://img.shields.io/badge/-Apply-blue?style=for-the-badge)](https://jobs.ashbyhq.com/georgian/62da47ff-0424-4e28-bffa-cff0de8ca228/) | Nov 19, 2026 | 
@@ -305,7 +305,7 @@ It will open a PR automatically.
  | Kepler Communications | Software Engineer Intern (Winter 2027) | Toronto, ON | Closed🔒 | Oct 16, 2026 | 
  | Eaton | C++ Developer Intern | Brossard, QC | Closed🔒 | Oct 16, 2026 |
 | D2L | Software Developer Co-op, Custom Development Services (Winter 2027) | Kitchener, ON | Closed🔒 | Oct 16, 2026 |
-| Behaviour Interactive | Product Management Intern (Winter 2027) | Montreal, QC | [![Apply](https://img.shields.io/badge/-Apply-blue?style=for-the-badge)](https://jobs.lever.co/bhvr/540b00d3-8693-4c2b-9e98-10e33cb0ce62/) | Oct 16, 2026 | 
+| Behaviour Interactive | Product Management Intern (Winter 2027) | Montreal, QC | Closed🔒 | Oct 16, 2026 | 
  | Qualcomm | Automotive Engineering Intern (Summer 2027) | Markham, ON | [![Apply](https://img.shields.io/badge/-Apply-blue?style=for-the-badge)](https://qualcomm.eightfold.ai/careers/job/446721615591) | Oct 16, 2026 | 
  | KPMG | AI Builder Intern/Co-op | Toronto, ON | Closed🔒 | Oct 16, 2026 |
 | Electronic Arts | Analytics Intern (Summer 2027) | Vancouver, BC | [![Apply](https://img.shields.io/badge/-Apply-blue?style=for-the-badge)](https://jobs.ea.com/en_US/careers/JobDetail/Analytics-Intern/216232) | Oct 16, 2026 | 
@@ -486,7 +486,7 @@ It will open a PR automatically.
 | ↳ | Software Engineer 1 Co-op, Portfolio Intelligence Team | Vancouver, BC | Closed🔒 | Sep 22, 2026 |
 | ↳ | Software Engineer 1 Co-op, Anvi | Vancouver, BC | Closed🔒 | Sep 22, 2026 |
 | ↳ | Software Engineer 1 Co-op, Hub | Vancouver, BC | Closed🔒 | Sep 22, 2026 |
-| L3Harris Technologies | Software Engineer Co-op | Waterdown, ON | [![Apply](https://img.shields.io/badge/-Apply-blue?style=for-the-badge)](https://jobs.l3harris.com/job/Waterdown-Software-Engineering-Co-Op-(Waterdown,-CAN)-ON-L9H-0C5/1432400300/?ats=successfactors) | Sep 22, 2026 |
+| L3Harris Technologies | Software Engineer Co-op | Waterdown, ON | Closed🔒 | Sep 22, 2026 |
 | Marvell | Firmware Engineer Intern | Toronto, ON, | Closed🔒 | Sep 22, 2026 |
 | ↳ | Software/Firmware Engineer Intern | Toronto, ON | Closed🔒 | Sep 22, 2026 |
 | CIBC | Software/Application Developer Co-op (Winter 2026) | Toronto, ON | Closed🔒 | Sep 22, 2026 |
