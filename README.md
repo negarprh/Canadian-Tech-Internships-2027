@@ -108,7 +108,7 @@ It will open a PR automatically.
 | Canadian Tire | Software Development Student Intern (Winter 2027) | Toronto, ON | [![Apply](https://img.shields.io/badge/-Apply-blue?style=for-the-badge)](https://canadiantirecorporation.wd3.myworkdayjobs.com/Enterprise_External_Careers_Site/job/Toronto-ON/Software-Development-Student--4-Months----Winter-2027_JR168222) | Nov 23, 2026 |
 | SOTI | Software Developer Intern (Summer 2027) | Mississauga, ON | [![Apply](https://img.shields.io/badge/-Apply-blue?style=for-the-badge)](https://soti.wd3.myworkdayjobs.com/SOTI-Next-Gen/job/Mississauga-Canada--Meadowvale-Office-HQ/Software-Developer-Intern--May-2027-12-Months-_R10703-2) | Nov 23, 2026 |
 | MDA Space | Engineering Intern, Test Procedure Engineering (Winter 2027) | Sainte-Anne-de-Bellevue, QC | [![Apply](https://img.shields.io/badge/-Apply-blue?style=for-the-badge)](https://recruiting.ultipro.ca/MAC5000MCDW/JobBoard/664818ff-3594-4bec-9f30-3394e59e19f3/OpportunityDetail?opportunityId=23ba7a5c-469f-40f6-b33c-6e7bcbcf5355) | Nov 20, 2026 |
-| ↳ | Engineering Student Co-op, AI/ML Specialist (Winter 2027) | Richmond, BC | [![Apply](https://img.shields.io/badge/-Apply-blue?style=for-the-badge)](https://recruiting.ultipro.ca/MAC5000MCDW/JobBoard/664818ff-3594-4bec-9f30-3394e59e19f3/OpportunityDetail?opportunityId=b5aef546-676b-4f7a-8c20-acfa8f25069f) | Nov 20, 2026 |
+| ↳ | Engineering Student Co-op, AI/ML Specialist (Winter 2027) | Richmond, BC | Closed🔒 | Nov 20, 2026 |
 | ↳ | Engineering Student Intern, Python Test Data Processing (Winter 2027) | Sainte-Anne-de-Bellevue, QC | Closed🔒 | Nov 20, 2026 |
 | Method | Product Management Intern (Summer 2027) | Remote, Canada | [![Apply](https://img.shields.io/badge/-Apply-blue?style=for-the-badge)](https://job-boards.greenhouse.io/method/jobs/8207585003) | Nov 20, 2026 | 
  |  ↳  | Engineering Resident Intern | Remote, Canada | [![Apply](https://img.shields.io/badge/-Apply-blue?style=for-the-badge)](https://job-boards.greenhouse.io/method/jobs/8208724003) | Nov 20, 2026 | 
@@ -424,7 +424,7 @@ It will open a PR automatically.
 | Intel | GPU & AI Accelerator Hardware Design Undergraduate Intern | Toronto, ON | Closed🔒 | Oct 2, 2026 |
 | Stripe | Data Analyst Intern | Toronto, ON | [![Apply](https://img.shields.io/badge/-Apply-blue?style=for-the-badge)](https://stripe.com/jobs/search?gh_jid=8194287) | Oct 1, 2026 |
 | ↳ | PhD Data Scientist | Toronto, ON | [![Apply](https://img.shields.io/badge/-Apply-blue?style=for-the-badge)](https://stripe.com/jobs/search?gh_jid=8194285) | Oct 1, 2026 |
-| Pinterest | Machine Learning Intern | Toronto, ON | [![Apply](https://img.shields.io/badge/-Apply-blue?style=for-the-badge)](https://www.pinterestcareers.com/jobs/?gh_jid=8138080) | Oct 1, 2026 |
+| Pinterest | Machine Learning Intern | Toronto, ON | Closed🔒 | Oct 1, 2026 |
 | Marvell | IC Validation Engineer Intern Co-op, BS/MS | Ottawa, ON | [![Apply](https://img.shields.io/badge/-Apply-blue?style=for-the-badge)](https://marvell.wd1.myworkdayjobs.com/MarvellCareers/job/Ottawa-Canada/IC-Validation-Engineer-Intern---BS-MS---2027-Co-Op_2603925) | Oct 1, 2026 |
 | Autodesk | AI Data Developer Intern (Winter 2027) | Toronto, ON | Closed🔒 | Oct 1, 2026 |
 | ↳ | AI/ML Platform Intern (Winter 2027) | Toronto, ON | Closed🔒 | Oct 1, 2026 |
@@ -634,7 +634,7 @@ It will open a PR automatically.
 | Pomerleau | AI Product Analyst Intern | Montreal, QC | Closed🔒 | Sep 9, 2026 |
 | ↳  | Software Developer Intern | Montreal, QC | Closed🔒 | Sep 9, 2026 |
 | ↳  | Forward Deployed AI Solutions Intern | Montreal, QC | Closed🔒 | Sep 9, 2026 |
-| Kinaxis | Developer Intern, AI Solutions | Ottawa, ON | [![Apply](https://img.shields.io/badge/-Apply-blue?style=for-the-badge)](https://careers-kinaxis.icims.com/jobs/35343/job?mobile=true&needsRedirect=false) | Sep 9, 2026 |
+| Kinaxis | Developer Intern, AI Solutions | Ottawa, ON | Closed🔒 | Sep 9, 2026 |
 | SECURE | Measurement Intern | Calgary, AB | Closed🔒 | Sep 9, 2026 |
 | ↳ | Specialty Chemicals Engineering & Technical Analyst | Calgary, AB | Closed🔒 | Sep 9, 2026 |
 | ↳ | Software Developer Intern | Calgary, AB | Closed🔒 | Sep 9, 2026 |
