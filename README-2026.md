@@ -143,7 +143,7 @@ I’ll post as soon as companies open 2026 internship applications.
 | Moment Energy | Software Engineering Co-op | Surrey, BC | Closed🔒 | Jul 2, 2026 | 
  | ↳ | Firmware Engineering Co-op | Surrey, BC | Closed🔒 | Jul 2, 2026 | 
  | McKesson | Supply Chain Engineering and Analytics Intern | Surrey, BC | Closed🔒 | Jul 2, 2026 | 
- | Human Computer Lab | Software/ML Engineering Intern | Toronto, ON | [![Apply](https://img.shields.io/badge/-Apply-blue?style=for-the-badge)](https://jobs.ashbyhq.com/human-computer-lab/7d13ae27-1f02-4d9b-8d39-e3d9d67df705/) | Jul 1, 2026 |
+ | Human Computer Lab | Software/ML Engineering Intern | Toronto, ON | Closed🔒 | Jul 1, 2026 |
 | KRAFTON | Programming Intern | Montreal, QC | Closed🔒 | Jun 30, 2026 | 
  | Remarcable | Full Stack Developer Co-op | Vancouver, BC | Closed🔒 | Jun 29, 2026 | 
  | Intuit | Software Developer Co-op | Toronto, ON | Closed🔒 | Jun 29, 2026 |
