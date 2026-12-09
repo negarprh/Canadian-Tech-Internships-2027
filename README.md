@@ -50,6 +50,7 @@ It will open a PR automatically.
 
 | Company | Role | Location | Apply | Date Posted |
 |--------|------|----------|:-----:|--------------|
+| Generac | Software Engineer Co-op | Toronto, ON | [![Apply](https://img.shields.io/badge/-Apply-blue?style=for-the-badge)](https://generac.wd5.myworkdayjobs.com/en-US/external/job/Toronto-Canada/Software-Engineer-co-op_JR19063) | Dec 8, 2026 |
 | Cboe | Data Analyst Co-op Intern (Winter 2027) | Toronto, ON | [![Apply](https://img.shields.io/badge/-Apply-blue?style=for-the-badge)](https://cboe.wd1.myworkdayjobs.com/External_Career_CBOE/job/Toronto-Canada/Data-Analyst-Intern--Equities-Execution-Consulting---Winter-2027--Co-op-Internship---Toronto_R-4895) | Dec 7, 2026 | 
  | Royal Bank of Canada | Data Team Co-op (Summer 2027) | Vancouver, BC | [![Apply](https://img.shields.io/badge/-Apply-blue?style=for-the-badge)](https://rbc.wd3.myworkdayjobs.com/ExternalPrivatePostingStudents/job/VANCOUVER-British-Columbia-Canada/XMLNAME-2027-PH-N-Institutional--Summer-Data-Team-Co-Op--4-months-_R-0000194267) | Dec 7, 2026 | 
  | GE Aerospace | Information Technology Intern (Summer 2027) | Bromont, QC | [![Apply](https://img.shields.io/badge/-Apply-blue?style=for-the-badge)](https://geaerospace.wd5.myworkdayjobs.com/ge_externalsite/job/Bromont/Stagiaire-Informatique_R5044222-1) | Dec 7, 2026 | 
