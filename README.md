@@ -50,6 +50,9 @@ It will open a PR automatically.
 
 | Company | Role | Location | Apply | Date Posted |
 |--------|------|----------|:-----:|--------------|
+| Standard Aero | Data Analyst Intern (Summer 2027) | Winnipeg, MB | [![Apply](https://img.shields.io/badge/-Apply-blue?style=for-the-badge)](https://cva.fa.us1.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_3/job/10361) | Dec 10, 2026 | 
+ | DFX5 | AI Engineer Intern | Toronto, ON | [![Apply](https://img.shields.io/badge/-Apply-blue?style=for-the-badge)](https://dfx5hq.bamboohr.com/careers/67/) | Dec 10, 2026 | 
+ | ↳ | AWS Developer Intern | Toronto, ON | [![Apply](https://img.shields.io/badge/-Apply-blue?style=for-the-badge)](https://dfx5hq.bamboohr.com/careers/69/) | Dec 10, 2026 |
 | Halyard | AI Operator Co-op | Toronto, ON | [![Apply](https://img.shields.io/badge/-Apply-blue?style=for-the-badge)](https://halyard.bamboohr.com/careers/171/) | Dec 9, 2026 | 
  | Amazon | Robotics Software Development Engineer Intern | Toronto, ON | [![Apply](https://img.shields.io/badge/-Apply-blue?style=for-the-badge)](https://amazon.jobs/en/jobs/10489593/robotics-software-development-engineer-intern) | Dec 9, 2026 | 
  | Multiverse Computing | Machine Learning Engineer Intern | Toronto, ON | [![Apply](https://img.shields.io/badge/-Apply-blue?style=for-the-badge)](https://multiversecomputing.teamtailor.com/jobs/8861826-machine-learning-engineer-intern?ats=teamtailor) | Dec 9, 2026 | 
