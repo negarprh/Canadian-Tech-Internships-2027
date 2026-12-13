@@ -391,6 +391,61 @@ class FalseClosureTests(unittest.TestCase):
                                     "https://apply.workable.com/zaber/?not_found=true"), "UNKNOWN")
 
 
+class PostingStateTests(unittest.TestCase):
+    def setUp(self):
+        self.browser = Mock()
+        self.api = Mock()
+
+    def check(self, url, html="", final=None, status=200):
+        self.browser.get.return_value = response(url=final or url, text=html, status=status)
+        return checker.check_url(self.browser, url, self.api, self.api).status
+
+    def test_workday_unavailable_flag_requires_matching_page_and_no_posting(self):
+        url = "https://tmx.wd3.myworkdayjobs.com/Careers/job/Toronto/Intern_R-6770"
+        html = (f'<meta property="og:url" content="{url}">'
+                '<script>window.workday = window.workday || {\npostingAvailable: false,\n};</script>')
+        for code in (403, 429, 404):
+            self.api.get.return_value = response(status=code)
+            self.assertEqual(self.check(url, html), "CLOSED")
+        posting = '<script type="application/ld+json">{"@type":"JobPosting","title":"Job"}</script>'
+        self.assertEqual(self.check(url, html.replace("false", "true") + posting), "OPEN")
+        for other in [html.replace("false", "true"), html.replace("6770", "1234"),
+                      html.replace("window.workday", "other"), "<template>" + html + "</template>",
+                      html + html.replace("false", "true"), html + posting]:
+            self.assertEqual(self.check(url, other), "UNKNOWN")
+        self.assertEqual(self.check(url, html, status=429), "UNKNOWN")
+        self.api.get.return_value = response({"jobPostingInfo": {"id": "123", "title": "Intern"}})
+        self.assertEqual(self.check(url, html), "OPEN")
+
+    def test_recruitee_requires_missing_original_offer_and_same_board_redirect(self):
+        url = "https://huaweicanada.recruitee.com/o/old-role"
+        final = url.replace("old-role", "new-role")
+        self.api.get.return_value = response({"error": "Not Found"}, status=404)
+        self.assertEqual(self.check(url, final=final), "CLOSED")
+        self.assertEqual(self.api.get.call_args.args[0], "https://huaweicanada.recruitee.com/api/offers/old-role")
+        self.assertEqual(self.check(url, final=final.replace("huaweicanada", "other")), "UNKNOWN")
+        self.assertEqual(self.check(url, final=final, status=403), "UNKNOWN")
+        for reply in [response({"offer": {}}), response({}, status=404), response({"error": "Not Found"}, status=500)]:
+            self.api.get.return_value = reply
+            self.assertEqual(self.check(url, final=final), "UNKNOWN")
+
+    def test_icims_percent_escape_case_preserves_identity(self):
+        url = "https://careers-kinaxis.icims.com/jobs/35343/intern%2c-ai/job"
+        final = url.replace("%2c", "%2C")
+        with patch.object(requests, "get", return_value=response(url=final, status=410)):
+            self.assertEqual(self.check(url, status=405), "CLOSED")
+        self.assertEqual(self.check(url, final=final.replace("35343", "35344"), status=410), "UNKNOWN")
+
+    def test_jazzhr_inactive_account(self):
+        url = "https://grassvalley.applytojob.com/apply/abc123/Intern"
+        html = ("<title>JazzHR - Inactive Career Page</title>"
+                "<h1>This account is no longer active. <a href='/'>Learn more about JazzHR.</a></h1>")
+        self.assertEqual(self.check(url, html), "CLOSED")
+        self.assertEqual(self.check(url, html.replace("<h1>", "<h1 hidden>")), "UNKNOWN")
+        self.assertEqual(self.check(url, html + '<a href="/apply">Apply</a>'), "UNKNOWN")
+        self.assertEqual(self.check(url, html, status=503), "UNKNOWN")
+
+
 class ListingUpdateTests(unittest.TestCase):
     header = "| Company | Role | Location | Apply | Date Posted |\n|---|---|---|---|---|\n"
     badge = "[![Apply](https://img.shields.io/badge/Apply)](https://example.com/jobs/123)"

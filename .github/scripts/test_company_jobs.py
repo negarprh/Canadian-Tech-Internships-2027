@@ -48,6 +48,18 @@ class CompanyApiTests(unittest.TestCase):
                     "https://www.d2l.com/careers/jobs/?job_id=123&gh_jid=456"]:
             self.assertEqual(self.check(url), ("UNKNOWN", []))
 
+    def test_qualcomm_alias_uses_branded_eightfold_api(self):
+        for host in ("qualcomm.eightfold.ai", "careers.qualcomm.com"):
+            url = f"https://{host}/careers/job/123"
+            missing = {"status": 404, "error": {"message": "Position not found"}, "data": {}}
+            status, calls = self.check(url, reply(404, missing))
+            self.assertEqual(status, "CLOSED")
+            self.assertEqual(calls, ["https://careers.qualcomm.com/api/pcsx/position_details"
+                                     "?position_id=123&domain=qualcomm.com"])
+            self.assertEqual(self.check(url, reply(404, {}))[0], "UNKNOWN")
+            job = {"status": 200, "data": {"id": 123, "name": "Intern"}}
+            self.assertEqual(self.check(url, reply(200, job))[0], "OPEN")
+
     def test_microsoft_open_and_missing_records(self):
         job = {"id": 1970393557076203, "name": "Research Intern"}
         missing = {"status": 404, "error": {"message": "Position not found"}, "data": {}}
@@ -121,8 +133,21 @@ class CompanyPageTests(unittest.TestCase):
         self.assertEqual(self.check(sap, 200, filled + '<a href="/talentcommunity/apply/1430128900/">Apply</a>'),
                          "OPEN")
 
+    def test_visible_ea_and_french_successfactors_notices(self):
+        acuity = "https://careers.acuityinc.com/job/Brossard-Stage/1434107300/?ats=successfactors"
+        for url, notice, apply in [
+            (self.ea, "Thank you for your interest! This position is no longer accepting applications.",
+             "/en_US/careers/ApplicationMethods?jobId=216232"),
+            (acuity, "Désolé, ce poste est déjà pourvu.", "/talentcommunity/apply/1434107300/?locale=fr_CA"),
+        ]:
+            html = f'<h1>Intern</h1><div>{notice}</div><a href="/">Home</a>'
+            self.assertEqual(self.check(url, 200, html), "CLOSED")
+            self.assertEqual(self.check(url, 200, html.replace("<div>", "<div hidden>")), "UNKNOWN")
+            self.assertEqual(self.check(url, 200, html + f'<a href="{apply}">Apply</a>'), "OPEN")
+
     def test_company_shell_and_errors_are_inconclusive(self):
         gs = "https://higher.gs.com/roles/171567"
+        self.assertEqual(self.check(gs, 500, "<h1>Internal Server Error</h1>"), "UNKNOWN")
         self.assertEqual(self.check(gs, 200, "<title>Careers</title>"), "UNKNOWN")
         self.assertEqual(self.check(gs, 200, "<h1>This position has been filled.</h1>"), "CLOSED")
         self.assertEqual(self.check(gs, 200, "<p>This position has been filled.</p>"), "UNKNOWN")

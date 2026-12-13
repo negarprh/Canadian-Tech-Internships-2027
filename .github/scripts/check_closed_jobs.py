@@ -158,6 +158,7 @@ def ats_name(url: str) -> str:
         ("myworkdayjobs.com", "workday"), ("myworkdaysite.com", "workday"),
         ("greenhouse.io", "greenhouse"), ("lever.co", "lever"), ("ashbyhq.com", "ashby"),
         ("oraclecloud.com", "oracle"), ("eightfold.ai", "eightfold"), ("icims.com", "icims"),
+        ("recruitee.com", "recruitee"), ("applytojob.com", "jazzhr"),
         ("smartrecruiters.com", "smartrecruiters"), ("successfactors.com", "successfactors"),
         ("successfactors.eu", "successfactors"), ("sapfioritalent.com", "successfactors"),
     ):
@@ -213,6 +214,26 @@ def check_workday_api(session: requests.Session, url: str) -> CheckResult | None
         return CheckResult("UNKNOWN", "Workday API returned 200 without a job posting")
 
     return CheckResult("UNKNOWN", f"Workday API HTTP {response.status_code} (inconclusive)")
+
+
+def check_recruitee_redirect(session: requests.Session, url: str, response: requests.Response) -> CheckResult:
+    """A removed offer can redirect to a completely different published job."""
+    source, target = urlparse(url), urlparse(response.url)
+    route = r"/o/([\w-]+)/?"
+    original = re.fullmatch(route, source.path)
+    replacement = re.fullmatch(route, target.path)
+    unknown = CheckResult("UNKNOWN", "Unconfirmed Recruitee offer redirect")
+    if (response.status_code != 200 or source.netloc != target.netloc or not original
+            or not replacement or original[1] == replacement[1]):
+        return unknown
+    endpoint = f"https://{source.netloc}/api/offers/{original[1]}"
+    try:
+        reply = session.get(endpoint, allow_redirects=False, timeout=(10, 30))
+        if reply.status_code == 404 and reply.json() == {"error": "Not Found"}:
+            return CheckResult("CLOSED", "Recruitee redirected to another job and reports the original offer missing")
+    except requests.RequestException:
+        return unknown
+    return unknown
 
 
 def greenhouse_api_url(url: str) -> str | None:
@@ -641,6 +662,14 @@ def check_url(
 
     source, target = urlparse(url), urlparse(response.url)
     source_path, target_path = source.path.rstrip("/"), target.path.rstrip("/")
+    if provider == "recruitee" and source_path != target_path:
+        return check_recruitee_redirect(api, url, response)
+    if provider == "icims":
+        # requests uppercases percent escapes, e.g. %2c in a job slug becomes %2C.
+        def normalize_escapes(path):
+            return re.sub(r"%[0-9a-fA-F]{2}", lambda m: m[0].upper(), path)
+
+        source_path, target_path = normalize_escapes(source_path), normalize_escapes(target_path)
     if provider == "ashby":
         source_path = source_path.removesuffix("/application")
         target_path = target_path.removesuffix("/application")
@@ -687,10 +716,20 @@ def check_url(
     page.feed(response.text)
     page.close()
     message = " ".join(" ".join(page.parts).casefold().split()).rstrip(".!")
+    if (provider == "jazzhr" and response.status_code == 200 and not page.postings
+            and page.headings == ["this account is no longer active. learn more about jazzhr"]
+            and message == "jazzhr - inactive career page " + page.headings[0]):
+        return CheckResult("CLOSED", "JazzHR reports an inactive career page")
     if (not page.links and not page.postings
             and message in CLOSED_PHRASES["generic"] + CLOSED_PHRASES.get(provider, ())):
         return CheckResult("CLOSED", f"Job page displays only the closure message {message!r}")
     if workday_result is not None:
+        # Workday embeds the posting state even when its JSON API is rate limited.
+        if response.status_code == 200 and page.og_url == response.url.partition("?")[0]:
+            if page.workday_availability == ["false"] and not page.postings and not page.job_title:
+                return CheckResult("CLOSED", "Workday marks the requested posting unavailable")
+            if page.workday_availability == ["true"] and page.postings:
+                return CheckResult("OPEN", "Workday marks the requested posting available")
         # A Workday 200 HTML response is only its SPA shell, not proof that the
         # requisition exists. Preserve the API's inconclusive result instead.
         return workday_result

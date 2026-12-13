@@ -130,6 +130,8 @@ class JobPage(PublicMarkup):
         self.ashby_states = []
         self.canonical_url = None
         self.job_title = None
+        self.og_url = None
+        self.workday_availability = []
 
     def start(self, tag, fields):
         if tag in {"h1", "h2"}:
@@ -142,6 +144,8 @@ class JobPage(PublicMarkup):
             self.canonical_url = fields.get("href")
         elif tag == "meta" and fields.get("property") == "og:title":
             self.job_title = fields.get("content")
+        elif tag == "meta" and fields.get("property") == "og:url":
+            self.og_url = fields.get("content")
 
     def end(self, tag):
         if tag in {"h1", "h2"} and self.heading is not None:
@@ -159,6 +163,11 @@ class JobPage(PublicMarkup):
             if isinstance(obj, dict) and obj.get("@type") == "JobPosting" and obj.get("title"):
                 self.postings.append(obj.get("url"))
         elif self.script_type in {"text/javascript", "application/javascript"}:
+            config = re.match(r"\s*window\.workday\s*=\s*window\.workday\s*\|\|\s*\{(.*?)\}\s*;", data, re.S)
+            if config:
+                self.workday_availability.extend(re.findall(
+                    r"^\s*postingAvailable:\s*(true|false)\s*,?\s*$", config[1], re.M
+                ))
             match = re.match(r"\s*window\.__appData\s*=\s*", data)
             if match:
                 try:

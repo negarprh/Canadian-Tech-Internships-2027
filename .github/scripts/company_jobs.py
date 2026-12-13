@@ -10,6 +10,13 @@ from job_check_common import (
 )
 
 
+# Eightfold aliases can redirect to a branded host. Only query verified tenants.
+EIGHTFOLD_SITES = {
+    "apply.careers.microsoft.com": ("apply.careers.microsoft.com", "microsoft.com"),
+    "qualcomm.eightfold.ai": ("careers.qualcomm.com", "qualcomm.com"),
+    "careers.qualcomm.com": ("careers.qualcomm.com", "qualcomm.com"),
+}
+
 # Board tokens and routes verified against the employers' public Greenhouse listings.
 # A gh_jid parameter by itself does not identify the board or even the provider.
 COMPANY_GREENHOUSE_BOARDS = {
@@ -39,7 +46,7 @@ COMPANY_PAGE_ROUTES = {
 def check_company_job(browser: requests.Session, api: requests.Session, url: str) -> CheckResult | None:
     """Return None for unrecognized hosts so the main checker can dispatch them."""
     host = urlparse(url).hostname
-    if host in COMPANY_GREENHOUSE_BOARDS or host in {"apply.careers.microsoft.com", "www.databricks.com"}:
+    if host in COMPANY_GREENHOUSE_BOARDS or host in EIGHTFOLD_SITES or host == "www.databricks.com":
         return check_company_api(api, url)
     if host in COMPANY_PAGE_ROUTES:
         response = fetch_job_page(browser, url)
@@ -53,17 +60,18 @@ def check_company_api(session: requests.Session, url: str) -> CheckResult:
     """Check a company-branded URL against its verified, job-specific data source."""
     parsed = urlparse(url)
     host = parsed.hostname
-    microsoft = host == "apply.careers.microsoft.com"
+    eightfold = host in EIGHTFOLD_SITES
     path = parsed.path.rstrip("/")
     query = parse_qs(parsed.query, keep_blank_values=True)
     unsupported = CheckResult("UNKNOWN", "Company URL does not identify a supported job")
-    if microsoft:
+    if eightfold:
         route = re.fullmatch(r"/careers/job/([0-9]+)", path)
         if not route:
             return unsupported
         job_id = route[1]
-        endpoint = (f"https://{host}/api/pcsx/position_details"
-                    f"?position_id={job_id}&domain=microsoft.com")
+        api_host, domain = EIGHTFOLD_SITES[host]
+        endpoint = (f"https://{api_host}/api/pcsx/position_details"
+                    f"?position_id={job_id}&domain={domain}")
     else:
         if host == "www.databricks.com":
             route = re.fullmatch(r"/company/careers/[^/]+/[^/]+-([0-9]+)", path)
@@ -88,7 +96,7 @@ def check_company_api(session: requests.Session, url: str) -> CheckResult:
     except requests.RequestException as error:
         return CheckResult("UNKNOWN", f"Company job API failed: {type(error).__name__}")
     if isinstance(payload, dict):
-        if microsoft:
+        if eightfold:
             job = payload.get("data")
             missing = payload.get("error") == {"message": "Position not found"}
         else:
@@ -96,10 +104,10 @@ def check_company_api(session: requests.Session, url: str) -> CheckResult:
             missing = payload.get("error") == "Job not found"
         if (response.status_code == 404 and payload.get("status") == 404 and missing
                 and not (isinstance(job, dict) and (job.get("id") or job.get("title") or job.get("name")))):
-            if not microsoft and not greenhouse_board_exists(session, endpoint):
+            if not eightfold and not greenhouse_board_exists(session, endpoint):
                 return CheckResult("UNKNOWN", "Could not confirm the employer's Greenhouse board")
             return CheckResult("CLOSED", "Company job API reports the requested posting is missing")
-        if (response.status_code == 200 and (not microsoft or payload.get("status") == 200)
+        if (response.status_code == 200 and (not eightfold or payload.get("status") == 200)
                 and isinstance(job, dict) and str(job.get("id")) == job_id
                 and (job.get("name") or job.get("title"))):
             return CheckResult("OPEN", "Company job API returned the requested posting")
@@ -136,7 +144,7 @@ def check_company_page(url: str, response: requests.Response) -> CheckResult:
     if host in {"jobs.l3harris.com", "careers.acuityinc.com"}:
         if any(link.partition("?")[0] == f"/talentcommunity/apply/{job_id}/" for link in page.links):
             return CheckResult("OPEN", "SuccessFactors returned the requested application link")
-        if "sorry, this position has been filled." in messages:
+        if not page.postings and messages & {"sorry, this position has been filled.", "désolé, ce poste est déjà pourvu."}:
             return CheckResult("CLOSED", "SuccessFactors says this position has been filled")
     if host == "www.google.com":
         if any(link.startswith("./apply?jobId=") for link in page.links):
@@ -148,6 +156,9 @@ def check_company_page(url: str, response: requests.Response) -> CheckResult:
             or (host == "jobs.ea.com" and any(f"{prefix}{career_path}/ApplicationMethods?jobId={job_id}"
                                                in page.links for prefix in ("", f"https://{host}")))):
         return CheckResult("OPEN", "Company job page returned an application link")
+    if (host == "jobs.ea.com" and not page.postings
+            and "thank you for your interest! this position is no longer accepting applications." in messages):
+        return CheckResult("CLOSED", "EA says this position is no longer accepting applications")
     if (not page.links and not page.postings and len(page.headings) == 1
             and " ".join(" ".join(page.parts).casefold().split()).rstrip(".!") == page.headings[0]
             and page.headings[0] in CLOSED_PHRASES["generic"]):
