@@ -60,7 +60,7 @@ I’ll post as soon as companies open 2026 internship applications.
 | AltaGas | Data Science and Analytics Co-op | Calgary, AB | Closed🔒 | Aug 14, 2026 |
 | Cenovus Energy | Workforce Analytics & Strategic Planning | Calgary, AB | Closed🔒 | Aug 14, 2026 |
 | Léger | Research Intern | Toronto, ON | Closed🔒 | Aug 12, 2026 |
-| ResponsiveAds | Full-Stack Developer Intern | Vancouver, BC | [![Apply](https://img.shields.io/badge/-Apply-blue?style=for-the-badge)](https://apply.workable.com/responsiveads-inc/j/493EAC12D6/) | Aug 11, 2026 |
+| ResponsiveAds | Full-Stack Developer Intern | Vancouver, BC | Closed🔒 | Aug 11, 2026 |
 | McGill University | Research Assistant, Gen AI Hackathon | Montreal, QC | Closed🔒 | Aug 11, 2026 | 
  | CLEAResult | Energy Efficiency Analyst Co-op | Remote, Canada | Closed🔒 | Aug 10, 2026 |
 | McKesson | Software Developer Intern, Digital and Enterprise Technology | Montreal, QC | Closed🔒 | Aug 10, 2026 |
@@ -247,7 +247,7 @@ I’ll post as soon as companies open 2026 internship applications.
 | The Boeing Company | Software Development Intern | Richmond, BC | Closed🔒 | Jun 1, 2026 |
 | AbbVie | Data Specialist Intern - Allergan Aesthetics | Markham, ON | Closed🔒 | Jun 1, 2026 |
 | Nokia | Design Co-op/Intern | Ottawa, ON, Canada | Closed🔒 | Jun 1, 2026 |
-| Magna | Junior Full Stack Developer Co-op | Milton, ON | [![Apply](https://img.shields.io/badge/-Apply-blue?style=for-the-badge)](https://wd3.myworkdaysite.com/recruiting/magna/Magna/job/Milton-Ontario-CA/Junior-Full-Stack-Developer-Coop_R00244793) | May 30, 2026 |
+| Magna | Junior Full Stack Developer Co-op | Milton, ON | Closed🔒 | May 30, 2026 |
 | Autodesk | Software Developer Intern - Stagiaire en Développement Logiciel | Quebec, Canada / Remote | Closed🔒 | May 30, 2026 |
 | Ciena | Waveserver Software Developer Co-op | Ottawa, ON | Closed🔒 | May 30, 2026 |
 | Altera Corporation | FPGA Machine Learning Engineering Intern | Toronto, ON | Closed🔒 | May 30, 2026 |
