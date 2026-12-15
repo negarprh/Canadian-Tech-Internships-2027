@@ -208,7 +208,7 @@ I’ll post as soon as companies open 2026 internship applications.
 | ↳ | Developer Intern, Trust Platforms | Remote, Canada | Closed🔒 | Jun 10, 2026 |
 | Quandri | Product Co-op | Vancouver, BC | Closed🔒 | Jun 10, 2026 |
 | Block | Applied Research Intern Co-op | Toronto, ON | [![Apply](https://img.shields.io/badge/-Apply-blue?style=for-the-badge)](http://block.xyz/careers/jobs/5108009008?gh_jid=5108009008) | Jun 9, 2026 |
-| TribalScale | Agile Software Engineer Co-op | Toronto, ON | [![Apply](https://img.shields.io/badge/-Apply-blue?style=for-the-badge)](https://job-boards.greenhouse.io/tribalscale/jobs/4687337006) | Jun 9, 2026 |
+| TribalScale | Agile Software Engineer Co-op | Toronto, ON | Closed🔒 | Jun 9, 2026 |
 | 1Password | Developer Intern, Data Security | Remote, Canada | Closed🔒 | Jun 9, 2026 |
 | ↳ | Data Intern - Enterprise Analytics | Remote, Canada | Closed🔒 | Jun 9, 2026 |
 | Kinaxis | Software Developer Intern | Ottawa, ON | Closed🔒 | Jun 9, 2026 |
