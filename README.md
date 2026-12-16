@@ -186,7 +186,7 @@ It will open a PR automatically.
 | Capital Power | Student Intern, Data Science (Summer 2027) | Edmonton, AB | Closed🔒 | Nov 12, 2026 | 
  | ↳ | Student Intern, Data Analytics (Summer 2027) | Calgary, AB | Closed🔒 | Nov 12, 2026 |
 | Bank of Montreal | AI Developer Co-op Intern (Winter 2027) | Toronto, ON | Closed🔒 | Nov 12, 2026 | 
- | TMX Group | AI Engineer Intern (Winter 2027) | Toronto, ON | [![Apply](https://img.shields.io/badge/-Apply-blue?style=for-the-badge)](https://tmx.wd3.myworkdayjobs.com/TMX_Careers/job/Toronto---100-Adelaide-St-W/AI-Engineering-Intern_R-6680) | Nov 12, 2026 |
+ | TMX Group | AI Engineer Intern (Winter 2027) | Toronto, ON | Closed🔒 | Nov 12, 2026 |
 | exacare ai | Data and Analytics Intern (Summer 2027) | Toronto, ON | Closed🔒 | Nov 11, 2026 |
 | Ciena | AI/ML Layout Engineering Intern (Winter 2027) | Ottawa, ON | [![Apply](https://img.shields.io/badge/-Apply-blue?style=for-the-badge)](https://ciena.wd5.myworkdayjobs.com/Careers/job/Ottawa/AI-ML-Layout-Engineering-Intern--Winter-2027-_R032102) | Nov 11, 2026 |
 | SOTI | Software Developer Intern (Summer 2027) | Mississauga, ON | [![Apply](https://img.shields.io/badge/-Apply-blue?style=for-the-badge)](https://soti.wd3.myworkdayjobs.com/SOTI-Next-Gen/job/Mississauga-Canada--Meadowvale-Office-HQ/Software-Developer-Intern--May-2027---12-months-_R10677) | Nov 10, 2026 |
@@ -770,7 +770,7 @@ It will open a PR automatically.
 | ↳ | Hardware Developer Intern | Oakville, ON | Closed🔒 | Sep 3, 2026 |
 | ↳ | Data Scientist Intern | Toronto, ON / Oakville, ON | Closed🔒 | Sep 3, 2026 |
 | General Dynamics UK | Software Engineer Co-op | Ottawa, ON | Closed🔒 | Sep 3, 2026 |
-| Atlassian | Software Engineer Intern | Burnaby, BC / Vancouver, BC / Richmond, BC | [![Apply](https://img.shields.io/badge/-Apply-blue?style=for-the-badge)](https://campus-globalcareers-atlassian.icims.com/jobs/26275/software-engineer-intern%2c-2027-canada/job) | Sep 3, 2026 |
+| Atlassian | Software Engineer Intern | Burnaby, BC / Vancouver, BC / Richmond, BC | Closed🔒 | Sep 3, 2026 |
 | Varian | Software Developer Co-op | Winnipeg, MB | Closed🔒 | Sep 3, 2026 |
 | RTX | Advanced Analytics Products & Change Management Intern, Advanced Analytics AI Evolution Project | Longueuil, QC | Closed🔒 | Sep 3, 2026 |
 | ↳ | Data Analyst Intern, Spare Parts Services | Longueuil, QC | Closed🔒 | Sep 3, 2026 |
