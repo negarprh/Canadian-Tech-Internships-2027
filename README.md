@@ -97,7 +97,7 @@ It will open a PR automatically.
  | Hammond Power Solutions | HRIS & Data Analytics Co-op (Winter 2027) | Guelph, ON | [![Apply](https://img.shields.io/badge/-Apply-blue?style=for-the-badge)](https://recruiting.ultipro.ca/HAM5000HAMM/JobBoard/d886e470-2a21-498f-9532-54d7b09cb302/OpportunityDetail?opportunityId=e30ceaf5-d981-44b4-9348-bd71f8ae6a63) | Dec 4, 2026 | 
  | Bank of Montreal | Workforce Analyst Co-op Intern (Winter 2027) | Toronto, ON | [![Apply](https://img.shields.io/badge/-Apply-blue?style=for-the-badge)](https://bmo.wd3.myworkdayjobs.com/Privileged/job/Toronto-ON-CAN/Workforce-Analyst--Winter-2027--Co-op-Internship----8-Months_R260031954) | Dec 4, 2026 |
 | WSP | Web Developer Intern (Winter 2027) | Vancouver, BC | Closed🔒 | Dec 3, 2026 | 
- | 4AG Robotics | Multidisciplinary Data Analyst Co-op (Winter 2027) | Remote, Canada | [![Apply](https://img.shields.io/badge/-Apply-blue?style=for-the-badge)](https://ats.rippling.com/4ag/jobs/c2c0e361-db18-452c-a7b2-d41f4ec0aacc) | Dec 3, 2026 | 
+ | 4AG Robotics | Multidisciplinary Data Analyst Co-op (Winter 2027) | Remote, Canada | Closed🔒 | Dec 3, 2026 | 
  | ↳ | Robotics Software Co-op (Winter 2027) | Salmon Arm, BC | [![Apply](https://img.shields.io/badge/-Apply-blue?style=for-the-badge)](https://ats.rippling.com/4ag/jobs/216e770d-264b-49bf-a67f-e87130de2077) | Dec 3, 2026 | 
  | Huawei | Researcher Intern, Physical AI | Montreal, QC | Closed🔒 | Dec 3, 2026 | 
  | Qualcomm | AI/ML Research Intern (Summer 2027) | Markham, ON | [![Apply](https://img.shields.io/badge/-Apply-blue?style=for-the-badge)](https://qualcomm.eightfold.ai/careers/job/446722470696) | Dec 3, 2026 |
@@ -295,7 +295,7 @@ It will open a PR automatically.
 | ↳ | Software Engineer Intern (Summer 2027) | Richmond Hill, ON | Closed🔒 | Oct 23, 2026 |
 | Citi | Application Development, Summer Analyst (Summer 2027) | Mississauga, ON | Closed🔒 | Oct 23, 2026 |
 | Sardine | Engineering Intern (Summer 2027) | Remote, Canada | Closed🔒 | Oct 23, 2026 |
-| Aptiv | Engineering Intern | Kanata, ON | [![Apply](https://img.shields.io/badge/-Apply-blue?style=for-the-badge)](https://aptiv.wd5.myworkdayjobs.com/aptiv_careers/job/CAN-Kanata-2-ON---WR/Engineering-Intern_J000704366) | Oct 23, 2026 |
+| Aptiv | Engineering Intern | Kanata, ON | Closed🔒 | Oct 23, 2026 |
 | ↳ | Engineering Intern | Kanata, ON | [![Apply](https://img.shields.io/badge/-Apply-blue?style=for-the-badge)](https://aptiv.wd5.myworkdayjobs.com/aptiv_careers/job/CAN-Kanata-2-ON---WR/Engineering-Intern_J000704367) | Oct 23, 2026 |
 | ↳ | Engineering Intern | Kanata, ON | [![Apply](https://img.shields.io/badge/-Apply-blue?style=for-the-badge)](https://aptiv.wd5.myworkdayjobs.com/aptiv_careers/job/CAN-Kanata-2-ON---WR/Engineering-Intern_J000704357) | Oct 23, 2026 |
 | ↳ | Engineering Intern | Kanata, ON | [![Apply](https://img.shields.io/badge/-Apply-blue?style=for-the-badge)](https://aptiv.wd5.myworkdayjobs.com/aptiv_careers/job/CAN-Kanata-2-ON---WR/Engineering-Intern_J000704364) | Oct 23, 2026 |
@@ -644,7 +644,7 @@ It will open a PR automatically.
 | ↳ | Data Scientist Co-op/Intern | Ottawa, ON | Closed🔒 | Sep 11, 2026 |
 | Lyft | Software Engineer Intern, Backend | Montreal, QC | Closed🔒 | Sep 11, 2026 |
 | ↳ | Software Engineer Intern, Machine Learning | Toronto, ON | [![Apply](https://img.shields.io/badge/-Apply-blue?style=for-the-badge)](https://app.careerpuck.com/job-board/lyft/job/8802332002?gh_jid=8802332002) | Sep 11, 2026 |
-| ↳ | Software Engineer Intern | Toronto, ON | [![Apply](https://img.shields.io/badge/-Apply-blue?style=for-the-badge)](https://app.careerpuck.com/job-board/lyft/job/8767710002?gh_jid=8767710002) | Sep 11, 2026 |
+| ↳ | Software Engineer Intern | Toronto, ON | Closed🔒 | Sep 11, 2026 |
 | ↳ | Software Engineer Intern, Fullstack | Toronto, ON | [![Apply](https://img.shields.io/badge/-Apply-blue?style=for-the-badge)](https://app.careerpuck.com/job-board/lyft/job/8797859002?gh_jid=8797859002) | Sep 11, 2026 |
 | ↳ | Data Engineer Intern | Toronto, ON | Closed🔒 | Sep 11, 2026 |
 | ↳ | Data Science Intern, Algorithms | Toronto, ON | [![Apply](https://img.shields.io/badge/-Apply-blue?style=for-the-badge)](https://app.careerpuck.com/job-board/lyft/job/8767697002?gh_jid=8767697002) | Sep 11, 2026 |

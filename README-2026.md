@@ -1463,7 +1463,7 @@ I’ll post as soon as companies open 2026 internship applications.
 | Sentry | Software Engineer – Intern | Toronto, ON | Closed🔒 | Aug 01 |
 | Konrad | Software Developer Intern | Toronto, ON | Closed🔒 | Jul 08 |
 | BlackRock | 2026 Summer Internship Program | Toronto, ON | Closed🔒 | Jul 07 |
-| Cresta | Full Stack Engineering Intern | Toronto, ON | [![Apply](https://img.shields.io/badge/-Apply-blue?style=for-the-badge)](https://job-boards.greenhouse.io/cresta/jobs/4123841008) | Jun 26, 2025 |
+| Cresta | Full Stack Engineering Intern | Toronto, ON | Closed🔒 | Jun 26, 2025 |
 | ↳ | Conversational AI Design Intern | Toronto, ON | Closed🔒 | Jun 26, 2025 |
 
 <!-- END:INTERNSHIPS_2026_TABLE -->
