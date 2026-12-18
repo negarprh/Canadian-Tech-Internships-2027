@@ -347,7 +347,7 @@ It will open a PR automatically.
  | Eaton | C++ Developer Intern | Brossard, QC | Closed🔒 | Oct 16, 2026 |
 | D2L | Software Developer Co-op, Custom Development Services (Winter 2027) | Kitchener, ON | Closed🔒 | Oct 16, 2026 |
 | Behaviour Interactive | Product Management Intern (Winter 2027) | Montreal, QC | Closed🔒 | Oct 16, 2026 | 
- | Qualcomm | Automotive Engineering Intern (Summer 2027) | Markham, ON | [![Apply](https://img.shields.io/badge/-Apply-blue?style=for-the-badge)](https://qualcomm.eightfold.ai/careers/job/446721615591) | Oct 16, 2026 | 
+ | Qualcomm | Automotive Engineering Intern (Summer 2027) | Markham, ON | Closed🔒 | Oct 16, 2026 | 
  | KPMG | AI Builder Intern/Co-op | Toronto, ON | Closed🔒 | Oct 16, 2026 |
 | Electronic Arts | Analytics Intern (Summer 2027) | Vancouver, BC | Closed🔒 | Oct 16, 2026 | 
  | ↳ | AI/ML Software Engineer Co-op Intern (Summer 2027) | Vancouver, BC | Closed🔒 | Oct 16, 2026 | 
