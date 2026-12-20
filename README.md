@@ -127,8 +127,8 @@ It will open a PR automatically.
 | ↳ | Data Science Intern (Summer 2027) | Toronto, ON | [![Apply](https://img.shields.io/badge/-Apply-blue?style=for-the-badge)](https://careersen-mackenzieinvestments.icims.com/jobs/6746/job?mobile=true&needsRedirect=false) | Dec 10, 2026 |
 | ↳ | Data Engineer Intern (Summer 2027) | Toronto, ON | [![Apply](https://img.shields.io/badge/-Apply-blue?style=for-the-badge)](https://careersen-mackenzieinvestments.icims.com/jobs/6750/job?mobile=true&needsRedirect=false) | Dec 10, 2026 |
 | Proofpoint | AI Integration Intern (Summer 2027) | Toronto, ON | [![Apply](https://img.shields.io/badge/-Apply-blue?style=for-the-badge)](https://proofpoint.wd5.myworkdayjobs.com/proofpointcareers/job/Toronto-Canada/AI-Integration-Intern_R15131) | Dec 10, 2026 |
-| Rockwell Automation | Robotics Integration & Development Co-op (Summer 2027) | Waterloo, ON | [![Apply](https://img.shields.io/badge/-Apply-blue?style=for-the-badge)](https://rockwellautomation.wd1.myworkdayjobs.com/External_Rockwell_Automation/job/Waterloo-Ontario-Canada/Co-op--Robotics-Integration---Development--May---Aug-2027-_R26-9443-1) | Dec 10, 2026 |
-| ↳ | Robotics Research Co-op, Computer Vision (Summer 2027) | Waterloo, ON | [![Apply](https://img.shields.io/badge/-Apply-blue?style=for-the-badge)](https://rockwellautomation.wd1.myworkdayjobs.com/External_Rockwell_Automation/job/Waterloo-Ontario-Canada/Co-op--Robotics-Research---Computer-Vision--Summer-2027-_R26-9111-1) | Dec 10, 2026 |
+| Rockwell Automation | Robotics Integration & Development Co-op (Summer 2027) | Waterloo, ON | Closed🔒 | Dec 10, 2026 |
+| ↳ | Robotics Research Co-op, Computer Vision (Summer 2027) | Waterloo, ON | Closed🔒 | Dec 10, 2026 |
 | Royal Bank of Canada | Machine Learning Software Engineer Co-op (Summer 2027) | Toronto, ON / Vancouver, BC | Closed🔒 | Dec 10, 2026 |
 | ↳ | Software Developer Co-op (Summer 2027) | Montreal, QC / Calgary, AB / Toronto, ON / Vancouver, BC / Halifax, NS | Closed🔒 | Dec 10, 2026 |
 | ↳ | Technical Systems Analyst (Summer 2027) | Toronto, ON | Closed🔒 | Dec 10, 2026 |
@@ -143,7 +143,7 @@ It will open a PR automatically.
  | Multiverse Computing | Machine Learning Engineer Intern | Toronto, ON | [![Apply](https://img.shields.io/badge/-Apply-blue?style=for-the-badge)](https://multiversecomputing.teamtailor.com/jobs/8861826-machine-learning-engineer-intern?ats=teamtailor) | Dec 9, 2026 | 
  | World Mechanics | Fellow | Montreal, QC | [![Apply](https://img.shields.io/badge/-Apply-blue?style=for-the-badge)](https://jobs.ashbyhq.com/worldmechanics/3c632989-dcdc-49dc-881b-2b5b73ba71c8/) | Dec 9, 2026 |
 | Royal Bank of Canada | Data Analyst Intern (Summer 2027) | Toronto, ON | [![Apply](https://img.shields.io/badge/-Apply-blue?style=for-the-badge)](https://rbc.wd3.myworkdayjobs.com/ExternalPrivatePostingStudents/job/TORONTO-Ontario-Canada/Summer-2027-Student---Data-Analyst--Personal-Banking_R-0000194713) | Dec 9, 2026 | 
- | Motorola Solutions | Software Engineer Co-op | Gatineau, QC | [![Apply](https://img.shields.io/badge/-Apply-blue?style=for-the-badge)](https://motorolasolutions.wd5.myworkdayjobs.com/Careers/job/Gatineau-Canada/Software-Engineer-Co-op_R71169) | Dec 9, 2026 | 
+ | Motorola Solutions | Software Engineer Co-op | Gatineau, QC | Closed🔒 | Dec 9, 2026 | 
  | Blackberry | Marketing AI & Automation Student Developer Intern (Winter 2027) | Waterloo, ON | Closed🔒 | Dec 9, 2026 |
 | Generac | Software Engineer Co-op | Toronto, ON | [![Apply](https://img.shields.io/badge/-Apply-blue?style=for-the-badge)](https://generac.wd5.myworkdayjobs.com/en-US/external/job/Toronto-Canada/Software-Engineer-co-op_JR19063) | Dec 8, 2026 |
 | Cboe | Data Analyst Co-op Intern (Winter 2027) | Toronto, ON | [![Apply](https://img.shields.io/badge/-Apply-blue?style=for-the-badge)](https://cboe.wd1.myworkdayjobs.com/External_Career_CBOE/job/Toronto-Canada/Data-Analyst-Intern--Equities-Execution-Consulting---Winter-2027--Co-op-Internship---Toronto_R-4895) | Dec 7, 2026 | 
@@ -394,7 +394,7 @@ It will open a PR automatically.
  | Qualcomm | Machine Learning AISW Intern (Summer 2027) | Markham, ON | Closed🔒 | Oct 19, 2026 |
 | Manulife Financial | AI Co-op (Winter 2027) | Toronto, ON | Closed🔒 | Oct 19, 2026 | 
  | ↳ | AI Intern (Summer 2027) | Toronto, ON | Closed🔒 | Oct 19, 2026 | 
- | NVIDIA | ASIC Verification Intern (Summer 2027) | Toronto, ON | [![Apply](https://img.shields.io/badge/-Apply-blue?style=for-the-badge)](https://nvidia.wd5.myworkdayjobs.com/NVIDIAExternalCareerSite/job/Canada-Toronto/ASIC-Verification-Intern---Summer-2027_JR2027982) | Oct 19, 2026 |
+ | NVIDIA | ASIC Verification Intern (Summer 2027) | Toronto, ON | Closed🔒 | Oct 19, 2026 |
 | Ciena | Services Business Intelligence & Analytics Intern (Winter 2027) | Montreal, QC | Closed🔒 | Oct 19, 2026 |
 | AstraZeneca | Patient Data Insights Intern (Winter 2027) | Mississauga, ON | Closed🔒 | Oct 19, 2026 | 
  | Accenture | MES & Supply Chain Systems Co-op Analyst (Winter 2027) | Toronto, ON | Closed🔒 | Oct 19, 2026 | 
