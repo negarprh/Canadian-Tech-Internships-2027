@@ -165,7 +165,7 @@ It will open a PR automatically.
  | Harris Computer | Stagiaire agent de soutien en informatique Intern | Rimouski, QC | [![Apply](https://img.shields.io/badge/-Apply-blue?style=for-the-badge)](https://harriscomputer.wd3.myworkdayjobs.com/1/job/Office---Rimouski---SCF/Stagiaire-agent-de-soutien-en-informatique_R0475158) | Dec 3, 2026 |
 | Blackberry | Open Source Software Developer Co-op | Ottawa, ON | Closed🔒 | Dec 3, 2026 | 
  | Canadian Tire | Business Analyst Student Intern (Winter 2027) | Mississauga, ON | [![Apply](https://img.shields.io/badge/-Apply-blue?style=for-the-badge)](https://canadiantirecorporation.wd3.myworkdayjobs.com/Enterprise_External_Careers_Site/job/Mississauga-ON/Business-Analyst-Student--12-Months----Winter-2027_JR168743) | Dec 3, 2026 | 
- | Manulife Financial | Business Intelligence Analyst Co-op | Waterloo, ON | [![Apply](https://img.shields.io/badge/-Apply-blue?style=for-the-badge)](https://manulife.wd3.myworkdayjobs.com/en-US/MFCJH_Jobs/job/Waterloo-Ontario/Business-Intelligence-Analyst-Co-op_JR26081126) | Dec 3, 2026 | 
+ | Manulife Financial | Business Intelligence Analyst Co-op | Waterloo, ON | Closed🔒 | Dec 3, 2026 | 
 | Helcim | Software Intern (Summer 2027) | Calgary, AB | [![Apply](https://img.shields.io/badge/-Apply-blue?style=for-the-badge)](https://helcim.careers.hibob.com/jobs/dceff776-a311-4c0f-80e4-c93f6a5ab314) | Dec 2, 2026 | 
  | Klick | Associate Data Solutions Consultant Intern (Summer 2027) | Toronto, ON | [![Apply](https://img.shields.io/badge/-Apply-blue?style=for-the-badge)](https://jobs.smartrecruiters.com/Klick1/744000164669430) | Dec 2, 2026 | 
  | ↳ | Associate Analyst Intern (Summer 2027) | Toronto, ON | [![Apply](https://img.shields.io/badge/-Apply-blue?style=for-the-badge)](https://jobs.smartrecruiters.com/Klick1/744000164670459) | Dec 2, 2026 | 
@@ -202,7 +202,7 @@ It will open a PR automatically.
 | iA Financial Group | AI Specialist Intern | Toronto, ON | [![Apply](https://img.shields.io/badge/-Apply-blue?style=for-the-badge)](https://ia.wd3.myworkdayjobs.com/Professional/job/Toronto-Ontario/AI-Specialist_JR10028300) | Nov 23, 2026 |
 | Thales | Hardware Intern | Montreal, QC | Closed🔒 | Nov 23, 2026 |
 | Canadian Tire | Software Development Student Intern (Winter 2027) | Toronto, ON | [![Apply](https://img.shields.io/badge/-Apply-blue?style=for-the-badge)](https://canadiantirecorporation.wd3.myworkdayjobs.com/Enterprise_External_Careers_Site/job/Toronto-ON/Software-Development-Student--4-Months----Winter-2027_JR168222) | Nov 23, 2026 |
-| SOTI | Software Developer Intern (Summer 2027) | Mississauga, ON | [![Apply](https://img.shields.io/badge/-Apply-blue?style=for-the-badge)](https://soti.wd3.myworkdayjobs.com/SOTI-Next-Gen/job/Mississauga-Canada--Meadowvale-Office-HQ/Software-Developer-Intern--May-2027-12-Months-_R10703-2) | Nov 23, 2026 |
+| SOTI | Software Developer Intern (Summer 2027) | Mississauga, ON | Closed🔒 | Nov 23, 2026 |
 | MDA Space | Engineering Intern, Test Procedure Engineering (Winter 2027) | Sainte-Anne-de-Bellevue, QC | Closed🔒 | Nov 20, 2026 |
 | ↳ | Engineering Student Co-op, AI/ML Specialist (Winter 2027) | Richmond, BC | Closed🔒 | Nov 20, 2026 |
 | ↳ | Engineering Student Intern, Python Test Data Processing (Winter 2027) | Sainte-Anne-de-Bellevue, QC | Closed🔒 | Nov 20, 2026 |
@@ -210,7 +210,7 @@ It will open a PR automatically.
  |  ↳  | Engineering Resident Intern | Remote, Canada | Closed🔒 | Nov 20, 2026 | 
  | Flare | Software Developer Intern (Winter 2027) | Montreal, QC | Closed🔒 | Nov 20, 2026 |
 | Honeywell Aerospace | Artificial Intelligence Engineer Intern | Kanata, ON | [![Apply](https://img.shields.io/badge/-Apply-blue?style=for-the-badge)](https://icfcjb.fa.ocs.oraclecloud.com/hcmUI/CandidateExperience/en/sites/Aerospace/job/127878) | Nov 20, 2026 |
-| Amii | Machine Learning Resident | Edmonton, AB | [![Apply](https://img.shields.io/badge/-Apply-blue?style=for-the-badge)](https://amii.bamboohr.com/careers/254/) | Nov 20, 2026 | 
+| Amii | Machine Learning Resident | Edmonton, AB | Closed🔒 | Nov 20, 2026 | 
  | Microsoft | Research Intern, AI Serving Systems and Hardware | Vancouver, BC | [![Apply](https://img.shields.io/badge/-Apply-blue?style=for-the-badge)](https://apply.careers.microsoft.com/careers/job/1970393557076203) | Nov 20, 2026 | 
  | Mackenzie Investments | AI Program Intern (Winter 2027) | Toronto, ON | Closed🔒 | Nov 20, 2026 | 
  | EUNA Solutions | Associate AI-Enablement Developer Co-op (Winter 2027) | Oakville, ON | Closed🔒 | Nov 19, 2026 |
@@ -518,8 +518,8 @@ It will open a PR automatically.
 | Hitachi Energy | Hardware Test Engineering Intern (Summer 2027) | Toronto, ON | Closed🔒 | Oct 2, 2026 |
 | Marvell | Firmware Engineer Intern Co-op | Toronto, ON | Closed🔒 | Oct 2, 2026 |
 | Intel | GPU & AI Accelerator Hardware Design Undergraduate Intern | Toronto, ON | Closed🔒 | Oct 2, 2026 |
-| Stripe | Data Analyst Intern | Toronto, ON | [![Apply](https://img.shields.io/badge/-Apply-blue?style=for-the-badge)](https://stripe.com/jobs/search?gh_jid=8194287) | Oct 1, 2026 |
-| ↳ | PhD Data Scientist | Toronto, ON | [![Apply](https://img.shields.io/badge/-Apply-blue?style=for-the-badge)](https://stripe.com/jobs/search?gh_jid=8194285) | Oct 1, 2026 |
+| Stripe | Data Analyst Intern | Toronto, ON | Closed🔒 | Oct 1, 2026 |
+| ↳ | PhD Data Scientist | Toronto, ON | Closed🔒 | Oct 1, 2026 |
 | Pinterest | Machine Learning Intern | Toronto, ON | Closed🔒 | Oct 1, 2026 |
 | Marvell | IC Validation Engineer Intern Co-op, BS/MS | Ottawa, ON | [![Apply](https://img.shields.io/badge/-Apply-blue?style=for-the-badge)](https://marvell.wd1.myworkdayjobs.com/MarvellCareers/job/Ottawa-Canada/IC-Validation-Engineer-Intern---BS-MS---2027-Co-Op_2603925) | Oct 1, 2026 |
 | Autodesk | AI Data Developer Intern (Winter 2027) | Toronto, ON | Closed🔒 | Oct 1, 2026 |
