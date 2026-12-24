@@ -162,7 +162,7 @@ It will open a PR automatically.
  | Qualcomm | AI/ML Research Intern (Summer 2027) | Markham, ON | [![Apply](https://img.shields.io/badge/-Apply-blue?style=for-the-badge)](https://qualcomm.eightfold.ai/careers/job/446722470696) | Dec 3, 2026 |
 | Analysis Group | Senior Data Science Intern | Montreal, QC | [![Apply](https://img.shields.io/badge/-Apply-blue?style=for-the-badge)](https://datasciencecareers-analysisgroup.icims.com/jobs/3290/job?mobile=true&needsRedirect=false) | Dec 3, 2026 | 
  | ↳ | Data Science Intern | Montreal, QC | [![Apply](https://img.shields.io/badge/-Apply-blue?style=for-the-badge)](https://datasciencecareers-analysisgroup.icims.com/jobs/3288/job?mobile=true&needsRedirect=false) | Dec 3, 2026 | 
- | Harris Computer | Stagiaire agent de soutien en informatique Intern | Rimouski, QC | [![Apply](https://img.shields.io/badge/-Apply-blue?style=for-the-badge)](https://harriscomputer.wd3.myworkdayjobs.com/1/job/Office---Rimouski---SCF/Stagiaire-agent-de-soutien-en-informatique_R0475158) | Dec 3, 2026 |
+ | Harris Computer | Stagiaire agent de soutien en informatique Intern | Rimouski, QC | Closed🔒 | Dec 3, 2026 |
 | Blackberry | Open Source Software Developer Co-op | Ottawa, ON | Closed🔒 | Dec 3, 2026 | 
  | Canadian Tire | Business Analyst Student Intern (Winter 2027) | Mississauga, ON | [![Apply](https://img.shields.io/badge/-Apply-blue?style=for-the-badge)](https://canadiantirecorporation.wd3.myworkdayjobs.com/Enterprise_External_Careers_Site/job/Mississauga-ON/Business-Analyst-Student--12-Months----Winter-2027_JR168743) | Dec 3, 2026 | 
  | Manulife Financial | Business Intelligence Analyst Co-op | Waterloo, ON | Closed🔒 | Dec 3, 2026 | 
@@ -369,7 +369,7 @@ It will open a PR automatically.
 | Veeda AI | Software Engineering Intern | Toronto, ON | [![Apply](https://img.shields.io/badge/-Apply-blue?style=for-the-badge)](https://jobs.ashbyhq.com/veeda-ai/84dfad5c-d790-4c4a-9411-40b676b1abbb/) | Oct 22, 2026 |
 | KRAFTON | UI Programming Intern | Montreal, QC | Closed🔒 | Oct 22, 2026 |
 | Nutanix | Software Developer Co-op (Winter 2027) | Vancouver, BC | [![Apply](https://img.shields.io/badge/-Apply-blue?style=for-the-badge)](https://jobs.jobvite.com/nutanix/job/oiwZAfw7?nl=1&nl=1&fr=false) | Oct 22, 2026 |
-| Qualcomm | Applied AI Engineering Intern (Summer 2027) | Vancouver, BC | [![Apply](https://img.shields.io/badge/-Apply-blue?style=for-the-badge)](https://qualcomm.eightfold.ai/careers/job/446721678733) | Oct 22, 2026 |
+| Qualcomm | Applied AI Engineering Intern (Summer 2027) | Vancouver, BC | Closed🔒 | Oct 22, 2026 |
 | Aptiv | Linux Engineer Intern | Kanata, ON | Closed🔒 | Oct 22, 2026 |
 | ↳ | Linux Intern | Kanata, ON | Closed🔒 | Oct 22, 2026 |
 | Ciena | Software Developer Intern (Winter 2027) | Ottawa, ON | Closed🔒 | Oct 22, 2026 |
@@ -452,7 +452,7 @@ It will open a PR automatically.
 | ↳ | AI Co-op (Winter 2027) | Toronto, ON | Closed🔒 | Oct 12, 2026 |
 | Aptiv | Cloud Software Engineer Intern | Kanata, ON | [![Apply](https://img.shields.io/badge/-Apply-blue?style=for-the-badge)](https://aptiv.wd5.myworkdayjobs.com/aptiv_careers/job/CAN-Kanata-2-ON---WR/Cloud-Software-Engineer-Intern_J000704375) | Oct 12, 2026 |
 | ↳ | Software Engineer Intern | Ottawa, ON | Closed🔒 | Oct 12, 2026 |
-| ↳ | Engineering Intern | Kanata, ON | [![Apply](https://img.shields.io/badge/-Apply-blue?style=for-the-badge)](https://aptiv.wd5.myworkdayjobs.com/aptiv_careers/job/CAN-Kanata-2-ON---WR/Engineering-Intern_J000704361) | Oct 12, 2026 |
+| ↳ | Engineering Intern | Kanata, ON | Closed🔒 | Oct 12, 2026 |
 | ↳ | Engineer Intern | Kanata, ON | [![Apply](https://img.shields.io/badge/-Apply-blue?style=for-the-badge)](https://aptiv.wd5.myworkdayjobs.com/aptiv_careers/job/CAN-Kanata-2-ON---WR/Engineering-Intern_J000704362) | Oct 12, 2026 |
 | Magnet Forensics | Software Developer Co-op (Winter 2027) | Waterloo, ON / Ottawa, ON | [![Apply](https://img.shields.io/badge/-Apply-blue?style=for-the-badge)](https://jobs.lever.co/magnetforensics/6eba87dc-f110-47b2-8015-31311ca60f52/) | Oct 10, 2026 |
 | Electronic Arts | Software Engineer Intern (Summer 2027) | Vancouver, BC | Closed🔒 | Oct 9, 2026 | 
