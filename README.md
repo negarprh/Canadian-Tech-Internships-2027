@@ -46,6 +46,7 @@ It will open a PR automatically.
 
 
 
+
 <!-- prettier-ignore -->
 
 | Company | Role | Location | Apply | Date Posted |
@@ -1012,7 +1013,7 @@ It will open a PR automatically.
 | British Columbia Investment | Risk Analytics Solutions Co-op/Intern | Victoria, BC | Closed🔒 | May 14, 2026 |
 | ↳ | Risk Reporting & Data Co-op/Internship | Victoria, BC | Closed🔒 | May 14, 2026 |
 | ↳ | Data & Analytics Engineer Co-op/Intern | Victoria, BC / Vancouver, BC| Closed🔒 | May 14, 2026 |
-
+| Float | Internship Program (Summer 2027) | Toronto, ON | [![Apply](https://img.shields.io/badge/-Apply-blue?style=for-the-badge)](https://jobs.ashbyhq.com/Float/0b14d440-6cfa-4d26-bf03-dbc303264fa4) | Dec 23 |
 <!-- END:INTERNSHIPS_TABLE -->
 
 ---
