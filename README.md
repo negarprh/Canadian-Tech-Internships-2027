@@ -510,7 +510,7 @@ It will open a PR automatically.
 | Nokia | Automation Engineer Co-op Intern (Winter 2027) | Ottawa, ON | Closed🔒 | Oct 2, 2026 |
 | Kinaxis | AI/ML Researcher Intern (Winter 2027) | Remote, Canada | Closed🔒 | Oct 2, 2026 |
 | Definity Financial | Operations Analyst Co-op Intern (Winter 2027) | Toronto, ON | Closed🔒 | Oct 2, 2026 |
-| Marvell | Firmware Engineer Intern (Winter 2027) | Ottawa, ON | [![Apply](https://img.shields.io/badge/-Apply-blue?style=for-the-badge)](https://marvell.wd1.myworkdayjobs.com/MarvellCareers/job/Ottawa-Canada/Firmware-Engineer-Intern---Winter-2027_2604738) | Oct 2, 2026 |
+| Marvell | Firmware Engineer Intern (Winter 2027) | Ottawa, ON | Closed🔒 | Oct 2, 2026 |
 | Intel | Thermal Mechanical Engineering Intern, GPU Platforms | Toronto, ON | Closed🔒 | Oct 2, 2026 |
 | Manulife Financial | Technology Enablement Analyst Co-op (Winter 2027) | Toronto, ON | Closed🔒 | Oct 2, 2026 |
 | Altera | Software Engineer Intern | Toronto, ON | Closed🔒 | Oct 2, 2026 |
