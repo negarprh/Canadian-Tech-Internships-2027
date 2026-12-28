@@ -51,6 +51,13 @@ It will open a PR automatically.
 
 | Company | Role | Location | Apply | Date Posted |
 |--------|------|----------|:-----:|--------------|
+| Encepta | Data Architecture Co-op (Winter 2027) | Burnaby, BC | [![Apply](https://img.shields.io/badge/-Apply-blue?style=for-the-badge)](https://encepta.bamboohr.com/careers/190/) | Dec 22, 2026 |
+| ↳ | Software Developer Co-op (Winter 2027) | Burnaby, BC | [![Apply](https://img.shields.io/badge/-Apply-blue?style=for-the-badge)](https://encepta.bamboohr.com/careers/189/) | Dec 22, 2026 |
+| GVF Group | Junior AgInt Specialist Intern | Cambridge, ON | [![Apply](https://img.shields.io/badge/-Apply-blue?style=for-the-badge)](https://gvf.bamboohr.com/careers/251/) | Dec 22, 2026 |
+| Huawei | Researcher, Digital Agents Intern | Montreal, QC | [![Apply](https://img.shields.io/badge/-Apply-blue?style=for-the-badge)](https://huaweicanada.recruitee.com/o/intern-researcher-digital-agents-1) | Dec 22, 2026 |
+| Rally Assets | Impact Analyst Intern (Summer 2027) | Toronto, ON | [![Apply](https://img.shields.io/badge/-Apply-blue?style=for-the-badge)](https://rallyassets.bamboohr.com/careers/77/) | Dec 22, 2026 |
+| Techo-Bloc | Data Management Intern (Winter 2027) | Saint-Hubert, QC | [![Apply](https://img.shields.io/badge/-Apply-blue?style=for-the-badge)](https://jobs.smartrecruiters.com/techo-bloc/744000168564360) | Dec 22, 2026 |
+| ↳ | Data Engineering Intern (Winter 2027) | Saint-Hubert, QC | [![Apply](https://img.shields.io/badge/-Apply-blue?style=for-the-badge)](https://jobs.smartrecruiters.com/techo-bloc/744000168556881) | Dec 22, 2026 |
 | Royal Bank of Canada | Data Analyst Co-op, AI Analytics, Automation (Summer 2027) | Toronto, ON | [![Apply](https://img.shields.io/badge/-Apply-blue?style=for-the-badge)](https://rbc.wd3.myworkdayjobs.com/RBCEARLYTALENT1/job/TORONTO-Ontario-Canada/XMLNAME-2027-CFO--Summer-Data-Analyst-Treasury-Data--AI-Analytics--and-Automation--8-Months-_R-0000195931) | Dec 22, 2026 |
 | Sun Life | Data Analyst Intern (Summer 2027) | Montreal, QC / Waterloo, ON / Toronto, ON | [![Apply](https://img.shields.io/badge/-Apply-blue?style=for-the-badge)](https://sunlife.wd3.myworkdayjobs.com/en-US/Campus/job/Waterloo-Ontario/Student--Data-Analyst--Summer-Fall-2027-_JR00130313) | Dec 22, 2026 |
 | Rio Tinto | Data Engineer Intern (Summer 2027) | Labrador City, NL / Montreal, QC / Sept-Îles, QC | [![Apply](https://img.shields.io/badge/-Apply-blue?style=for-the-badge)](https://riotinto.wd3.myworkdayjobs.com/riotinto_careers/job/Labrador-City/Intern-Data_R73056) | Dec 22, 2026 |
