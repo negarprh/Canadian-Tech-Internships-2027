@@ -165,7 +165,7 @@ It will open a PR automatically.
 | ↳ | Engineer Intern, AI Evaluation | Waterloo, ON | [![Apply](https://img.shields.io/badge/-Apply-blue?style=for-the-badge)](https://huaweicanada.recruitee.com/o/intern-engineer-ai-evaluation) | Dec 11, 2026 |
 | ↳ | Engineer Intern, GPU Performance | Waterloo, ON | [![Apply](https://img.shields.io/badge/-Apply-blue?style=for-the-badge)](https://huaweicanada.recruitee.com/o/intern-engineer-gpu-performance) | Dec 11, 2026 |
 | Mastercard | Software Engineer Intern (Summer 2027) | Toronto, ON | Closed🔒 | Dec 11, 2026 |
-| Royal Bank of Canada | Creditor Insurance Product Analyst Intern (Summer 2027) | Mississauga, ON | [![Apply](https://img.shields.io/badge/-Apply-blue?style=for-the-badge)](https://rbc.wd3.myworkdayjobs.com/ExternalPrivatePostingStudents/job/MISSISSAUGA-Ontario-Canada/XMLNAME-2027-Creditor-Insurance--Summer-Product-Analyst--4-months-_R-0000194819) | Dec 11, 2026 |
+| Royal Bank of Canada | Creditor Insurance Product Analyst Intern (Summer 2027) | Mississauga, ON | Closed🔒 | Dec 11, 2026 |
 | ↳ | Data Analyst Intern, Commercial Banking (Summer 2027) | Toronto, ON | Closed🔒 | Dec 11, 2026 |
 | Asana | Software Engineer Intern (Summer 2027) | Vancouver, BC | [![Apply](https://img.shields.io/badge/-Apply-blue?style=for-the-badge)](https://www.asana.com/jobs/apply/8443370?gh_jid=8443370) | Dec 10, 2026 |
 | Capital One | Data Analytics Engineering Intern (Summer 2027) | Toronto, ON | [![Apply](https://img.shields.io/badge/-Apply-blue?style=for-the-badge)](https://capitalone.wd12.myworkdayjobs.com/Capital_One/job/Toronto-ON/Intern--Data-Analytics-Engineering---Summer-2027_R1006563-1) | Dec 10, 2026 |
@@ -204,7 +204,7 @@ It will open a PR automatically.
  | ↳ | Simulation Platform Developer Co-op (Winter 2027) | Guelph, ON | [![Apply](https://img.shields.io/badge/-Apply-blue?style=for-the-badge)](https://recruiting.ultipro.ca/HAM5000HAMM/JobBoard/d886e470-2a21-498f-9532-54d7b09cb302/OpportunityDetail?opportunityId=9c46ab82-0c7f-409b-82df-c1360984d7d5) | Dec 4, 2026 | 
  | Huawei | Engineer Intern, Research | Markham, ON | [![Apply](https://img.shields.io/badge/-Apply-blue?style=for-the-badge)](https://huaweicanada.recruitee.com/o/intern-engineer-research) | Dec 4, 2026 | 
  | Hammond Power Solutions | HRIS & Data Analytics Co-op (Winter 2027) | Guelph, ON | Closed🔒 | Dec 4, 2026 | 
- | Bank of Montreal | Workforce Analyst Co-op Intern (Winter 2027) | Toronto, ON | [![Apply](https://img.shields.io/badge/-Apply-blue?style=for-the-badge)](https://bmo.wd3.myworkdayjobs.com/Privileged/job/Toronto-ON-CAN/Workforce-Analyst--Winter-2027--Co-op-Internship----8-Months_R260031954) | Dec 4, 2026 |
+ | Bank of Montreal | Workforce Analyst Co-op Intern (Winter 2027) | Toronto, ON | Closed🔒 | Dec 4, 2026 |
 | WSP | Web Developer Intern (Winter 2027) | Vancouver, BC | Closed🔒 | Dec 3, 2026 | 
  | 4AG Robotics | Multidisciplinary Data Analyst Co-op (Winter 2027) | Remote, Canada | Closed🔒 | Dec 3, 2026 | 
  | ↳ | Robotics Software Co-op (Winter 2027) | Salmon Arm, BC | [![Apply](https://img.shields.io/badge/-Apply-blue?style=for-the-badge)](https://ats.rippling.com/4ag/jobs/216e770d-264b-49bf-a67f-e87130de2077) | Dec 3, 2026 | 
