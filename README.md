@@ -399,7 +399,7 @@ It will open a PR automatically.
 | ↳ | Associate Product Manager Intern (Summer 2027) | Mississauga, ON | [![Apply](https://img.shields.io/badge/-Apply-blue?style=for-the-badge)](https://soti.wd3.myworkdayjobs.com/SOTI-Next-Gen/job/Mississauga-Canada--Meadowvale-Office-HQ/Associate-Product-Manager-Intern--May-2027---12-Months-_R10638) | Oct 23, 2026 |
 | ↳ | Associate Product Manager Intern (Summer 2027) | Mississauga, ON | [![Apply](https://img.shields.io/badge/-Apply-blue?style=for-the-badge)](https://soti.wd3.myworkdayjobs.com/SOTI-Next-Gen/job/Mississauga-Canada--Meadowvale-Office-HQ/Associate-Product-Manager-Intern--SOTI-Connect---May-2027---12-Months-_R10615) | Oct 23, 2026 |
 | Thales | Tools and Process Development Intern | Montreal, QC | Closed🔒 | Oct 23, 2026 |
-| TELUS Digital | Software Engineering Intern Co-op (Summer 2027) | Vancouver, BC | [![Apply](https://img.shields.io/badge/-Apply-blue?style=for-the-badge)](https://jobs.ashbyhq.com/telus-digital/63b0654a-9849-4d74-bc3f-94b2ccceb2c2/) | Oct 23, 2026 |
+| TELUS Digital | Software Engineering Intern Co-op (Summer 2027) | Vancouver, BC | Closed🔒 | Oct 23, 2026 |
 | Trimble | Navigation & Machine Learning Engineer Intern (Summer 2027) | Richmond Hill, ON | Closed🔒 | Oct 23, 2026 |
 | ↳ | Software Engineer Intern (Summer 2027) | Richmond Hill, ON | Closed🔒 | Oct 23, 2026 |
 | Citi | Application Development, Summer Analyst (Summer 2027) | Mississauga, ON | Closed🔒 | Oct 23, 2026 |
