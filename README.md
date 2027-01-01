@@ -309,7 +309,7 @@ It will open a PR automatically.
 | Hootsuite | Software Developer Co-op Intern (Winter 2027) | Toronto, ON | Closed🔒 | Nov 6, 2026 |
 | Bank of Montreal | Technology Research Associate Co-op Intern (Winter 2027) | Toronto, ON | Closed🔒 | Nov 6, 2026 |
 | OLG | Analytics Engineering & Measurement Student Intern (Winter 2027) | Toronto, ON / Sault Ste. Marie, ON | Closed🔒 | Nov 6, 2026 |
-| DataRobot | Software Design Engineer Intern | Remote, Canada | [![Apply](https://img.shields.io/badge/-Apply-blue?style=for-the-badge)](https://datarobot.wd1.myworkdayjobs.com/en-US/DataRobot_External_Careers/job/Boston-Massachusetts-US/Software-Design-Engineer-Intern_R-102764) | Nov 6, 2026 |
+| DataRobot | Software Design Engineer Intern | Remote, Canada | Closed🔒 | Nov 6, 2026 |
 | PETRONAS Canada | Technical Assurance and Pipeline Engineering (Summer 2027) | Calgary, AB | [![Apply](https://img.shields.io/badge/-Apply-blue?style=for-the-badge)](https://petronascanada.wd3.myworkdayjobs.com/PETRONASCanada/job/Calgary/Summer-Student--Technical-Assurance-and-Pipeline-Engineering_R0001879) | Nov 6, 2026 |
 | Bank of Montreal | Quantitative Analyst Co-op Intern (Summer 2027) | Toronto, ON | Closed🔒 | Nov 6, 2026 |
 | Qualcomm | Machine Learning Engineering Intern (Summer 2027) | Markham, ON | Closed🔒 | Nov 5, 2026 |
