@@ -170,7 +170,7 @@ It will open a PR automatically.
 | Asana | Software Engineer Intern (Summer 2027) | Vancouver, BC | [![Apply](https://img.shields.io/badge/-Apply-blue?style=for-the-badge)](https://www.asana.com/jobs/apply/8443370?gh_jid=8443370) | Dec 10, 2026 |
 | Capital One | Data Analytics Engineering Intern (Summer 2027) | Toronto, ON | [![Apply](https://img.shields.io/badge/-Apply-blue?style=for-the-badge)](https://capitalone.wd12.myworkdayjobs.com/Capital_One/job/Toronto-ON/Intern--Data-Analytics-Engineering---Summer-2027_R1006563-1) | Dec 10, 2026 |
 | Royal Bank of Canada | Wealth Management Technology/Developer Intern (Summer 2027) | Toronto, ON / Vancouver, BC | [![Apply](https://img.shields.io/badge/-Apply-blue?style=for-the-badge)](https://rbc.wd3.myworkdayjobs.com/ExternalPrivatePostingStudents/job/TORONTO-Ontario-Canada/XMLNAME-2027-Wealth-Management--Summer-Technology-Developer--4-16-months-_R-0000194752) | Dec 10, 2026 |
-| Hitachi | Software Analyst Intern (Winter 2027) | Toronto, ON | [![Apply](https://img.shields.io/badge/-Apply-blue?style=for-the-badge)](https://hitachi.wd1.myworkdayjobs.com/hitachi/job/Toronto-Ontario-Canada/Software-Analyst-Intern--Winter-2027--8months-_R0153861) | Dec 10, 2026 |
+| Hitachi | Software Analyst Intern (Winter 2027) | Toronto, ON | Closed🔒 | Dec 10, 2026 |
 | Mackenzie Investments | Fixed Income Platform Engineering (Summer 2027) | Toronto, ON | [![Apply](https://img.shields.io/badge/-Apply-blue?style=for-the-badge)](https://careersen-mackenzieinvestments.icims.com/jobs/6754/job?mobile=true&needsRedirect=false) | Dec 10, 2026 |
 | ↳ | Corporate Platforms, Finance, Data and Reporting (Summer 2027) | Toronto, ON | [![Apply](https://img.shields.io/badge/-Apply-blue?style=for-the-badge)](https://careersen-mackenzieinvestments.icims.com/jobs/6759/job?mobile=true&needsRedirect=false) | Dec 10, 2026 |
 | ↳ | Global Macro Research Analyst Intern (Summer 2027) | Toronto, ON | [![Apply](https://img.shields.io/badge/-Apply-blue?style=for-the-badge)](https://careersen-mackenzieinvestments.icims.com/jobs/6756/job?mobile=true&needsRedirect=false) | Dec 10, 2026 |
@@ -493,7 +493,7 @@ It will open a PR automatically.
 | ↳ | HVP/Cert Engineer Intern | Kanata, ON | Closed🔒 | Oct 12, 2026 |
 | ↳ | HVP/Cert Engineer Intern | Kanata, ON | Closed🔒 | Oct 12, 2026 |
 | ↳ | Cloud Engineer Intern | Kanata, ON | [![Apply](https://img.shields.io/badge/-Apply-blue?style=for-the-badge)](https://aptiv.wd5.myworkdayjobs.com/aptiv_careers/job/CAN-Kanata-2-ON---WR/Cloud-Engineer-Intern_J000704376) | Oct 12, 2026 |
-| ↳ | Cloud Software Engineer Intern | Kanata, ON | [![Apply](https://img.shields.io/badge/-Apply-blue?style=for-the-badge)](https://aptiv.wd5.myworkdayjobs.com/aptiv_careers/job/CAN-Kanata-2-ON---WR/Engineering-Intern_J000704381) | Oct 12, 2026 |
+| ↳ | Cloud Software Engineer Intern | Kanata, ON | Closed🔒 | Oct 12, 2026 |
 | ↳ | Cloud Engineer Intern | Kanata, ON | [![Apply](https://img.shields.io/badge/-Apply-blue?style=for-the-badge)](https://aptiv.wd5.myworkdayjobs.com/aptiv_careers/job/CAN-Kanata-2-ON---WR/Cloud-Engineer-Intern_J000704380) | Oct 12, 2026 |
 | Manulife Financial | Data Engineering Co-op (Winter 2027) | Toronto, ON | Closed🔒 | Oct 12, 2026 |
 | ↳ | Data Engineering Co-op (Winter 2027) | Waterloo, ON | Closed🔒 | Oct 12, 2026 |
@@ -601,7 +601,7 @@ It will open a PR automatically.
 | CIBC | AI and Data Analytics and Reporting Analyst Co-op | Toronto, ON | Closed🔒 | Sep 25, 2026 |
 | Royal Bank of Canada | Capital Markets Analyst Intern (Winter 2027) | Toronto, ON | Closed🔒 | Sep 25, 2026 |
 | Cenovus Energy | Information Technology Student (Summer 2027) | Calgary, AB | Closed🔒 | Sep 24, 2026 |
-| Acuity | Hardware Development Intern | Brossard, QC | [![Apply](https://img.shields.io/badge/-Apply-blue?style=for-the-badge)](https://careers.acuityinc.com/job/Brossard-Stagiaire-d%C3%A9veloppement-mat%C3%A9riel-(hardware)-Qu%C3%A9b-J4Y-0C4/1433678100/?ats=successfactors) | Sep 24, 2026 |
+| Acuity | Hardware Development Intern | Brossard, QC | Closed🔒 | Sep 24, 2026 |
 | Semtech | Firmware Design Intern (Summer 2027) | Ottawa, ON | Closed🔒 | Sep 24, 2026 |
 | ↳  | Applications Engineering Intern | Burlington, ON | Closed🔒 | Sep 24, 2026 |
 | ↳  | Validation Engineering Intern (Summer 2027) | Ottawa, ON | [![Apply](https://img.shields.io/badge/-Apply-blue?style=for-the-badge)](https://semtech.wd1.myworkdayjobs.com/SemtechCareers/job/CAN---Ottawa-ON/Validation-Engineering-Intern_REQ3618) | Sep 24, 2026 |
